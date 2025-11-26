@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Top 10% Richest Zip Codes - Analysis</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial; margin: 0; padding: 20px; background: #f0f0f0; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #800026; border-bottom: 3px solid #800026; padding-bottom: 10px; }
+        h2 { color: #bd0026; }
+        .highlight { background: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #ffc107; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .stat-card .number { font-size: 28px; font-weight: bold; color: #800026; }
+        .stat-card .label { font-size: 12px; color: #666; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 20px 0; }
+        th { background: #800026; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        tr:hover { background: #fff5f5; }
+        .map-link { display: inline-block; background: #bd0026; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; margin: 5px; }
+        .map-link:hover { background: #800026; }
+        .chart-img { max-width: 100%; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TOP 10% RICHEST ZIP CODES</h1>
+        <p>National Analysis across 7 Major Metro Areas</p>
+        
+        <div class="highlight">
+            <strong>Threshold:</strong> Geometric Score >= 9.48% (90th percentile)<br>
+            <strong>Formula:</strong> IRS<sup>0.50</sup> x Time²<sup>0.20</sup> x Pop200k<sup>0.20</sup> x Density<sup>0.10</sup>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">272</div>
+                <div class="label">Rich Zip Codes</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">1,040,340</div>
+                <div class="label">HH $200k+</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">$0k</div>
+                <div class="label">Median AGI/Return</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">6.7M</div>
+                <div class="label">Total Population</div>
+            </div>
+        </div>
+        
+        <h2>Maps</h2>
+        <p>
+            <a href="map_top10_national.html" class="map-link">National Map</a>
+    <a href="map_top10_los_angeles.html" class="map-link">Los Angeles (46)</a>
+<a href="map_top10_new_york.html" class="map-link">New York (132)</a>
+<a href="map_top10_chicago.html" class="map-link">Chicago (20)</a>
+<a href="map_top10_dallas.html" class="map-link">Dallas (17)</a>
+<a href="map_top10_houston.html" class="map-link">Houston (28)</a>
+<a href="map_top10_miami.html" class="map-link">Miami (6)</a>
+<a href="map_top10_san_francisco.html" class="map-link">San Francisco (23)</a>
+
+        </p>
+        
+        <h2>City Breakdown</h2>
+        <table>
+            <tr>
+                <th>City</th>
+                <th>Top 10% Zips</th>
+                <th>Total Zips</th>
+                <th>% Rich</th>
+                <th>Median Score</th>
+                <th>Median AGI</th>
+                <th>HH $200k+</th>
+            </tr>
+            <tr>
+                <td><strong>New York</strong></td>
+                <td>132</td>
+                <td>924</td>
+                <td>14.3%</td>
+                <td>12.39%</td>
+                <td>$343k</td>
+                <td>476,222</td>
+            </tr>
+            <tr>
+                <td><strong>Los Angeles</strong></td>
+                <td>46</td>
+                <td>449</td>
+                <td>10.2%</td>
+                <td>12.78%</td>
+                <td>$322k</td>
+                <td>169,722</td>
+            </tr>
+            <tr>
+                <td><strong>Houston</strong></td>
+                <td>28</td>
+                <td>261</td>
+                <td>10.7%</td>
+                <td>11.45%</td>
+                <td>$205k</td>
+                <td>117,330</td>
+            </tr>
+            <tr>
+                <td><strong>San Francisco</strong></td>
+                <td>23</td>
+                <td>278</td>
+                <td>8.3%</td>
+                <td>11.11%</td>
+                <td>$457k</td>
+                <td>112,183</td>
+            </tr>
+            <tr>
+                <td><strong>Chicago</strong></td>
+                <td>20</td>
+                <td>339</td>
+                <td>5.9%</td>
+                <td>13.67%</td>
+                <td>$322k</td>
+                <td>92,187</td>
+            </tr>
+            <tr>
+                <td><strong>Dallas</strong></td>
+                <td>17</td>
+                <td>299</td>
+                <td>5.7%</td>
+                <td>11.11%</td>
+                <td>$279k</td>
+                <td>61,850</td>
+            </tr>
+            <tr>
+                <td><strong>Miami</strong></td>
+                <td>6</td>
+                <td>166</td>
+                <td>3.6%</td>
+                <td>11.86%</td>
+                <td>$803k</td>
+                <td>10,846</td>
+            </tr>
+            <tr style="background: #f8f8f8; font-weight: bold;">
+                <td>NATIONAL</td>
+                <td>272</td>
+                <td>2,716</td>
+                <td>10.0%</td>
+                <td>12.20%</td>
+                <td>$341k</td>
+                <td>1,040,340</td>
+            </tr>
+        </table>
+        
+        <h2>📊 Consolidated City Metrics - Complete Summary</h2>
+        <p style="font-size: 12px; color: #666;">All key metrics for helicopter operations market analysis by metropolitan area.</p>
+        
+        <div style="overflow-x: auto;">
+        <table style="font-size: 11px;">
+            <tr>
+                <th rowspan="2">City</th>
+                <th rowspan="2">Airport</th>
+                <th colspan="3" style="background: #a50026; text-align: center;">Market Size</th>
+                <th colspan="3" style="background: #d73027; text-align: center;">Distance & Time</th>
+                <th colspan="2" style="background: #f46d43; text-align: center;">Weighted Avg</th>
+                <th rowspan="2">Priority</th>
+            </tr>
+            <tr>
+                <th style="background: #a50026;">HH $200k+<br>(Top 10%)</th>
+                <th style="background: #a50026;">% Conc.</th>
+                <th style="background: #a50026;">Mean<br>Score</th>
+                <th style="background: #d73027;">Median<br>Dist (km)</th>
+                <th style="background: #d73027;">Median<br>Time (min)</th>
+                <th style="background: #d73027;">Avg Speed<br>(km/h)</th>
+                <th style="background: #f46d43;">W. Speed<br>(km/h)</th>
+                <th style="background: #f46d43;">W. AGI<br>($k)</th>
+            </tr>
+            <tr>
+                <td><strong>New York</strong></td>
+                <td>JFK</td>
+                <td>476,222</td>
+                <td>31.9%</td>
+                <td>5.6%</td>
+                <td>41.9</td>
+                <td>72.2</td>
+                <td>34.9</td>
+                <td>31.8</td>
+                <td>$370</td>
+                <td style="background: #fee08b; font-weight: bold; text-align: center;">🥇 1</td>
+            </tr>
+            <tr>
+                <td><strong>Los Angeles</strong></td>
+                <td>LAX</td>
+                <td>169,722</td>
+                <td>20.2%</td>
+                <td>5.0%</td>
+                <td>44.9</td>
+                <td>52.6</td>
+                <td>48.0</td>
+                <td>44.9</td>
+                <td>$316</td>
+                <td style="background: #fee08b; font-weight: bold; text-align: center;">🥈 2</td>
+            </tr>
+            <tr>
+                <td><strong>San Francisco</strong></td>
+                <td>SFO</td>
+                <td>112,183</td>
+                <td>13.4%</td>
+                <td>4.8%</td>
+                <td>36.1</td>
+                <td>34.7</td>
+                <td>60.4</td>
+                <td>61.4</td>
+                <td>$507</td>
+                <td style="background: #fee08b; font-weight: bold; text-align: center;">🥉 3</td>
+            </tr>
+            <tr>
+                <td><strong>Chicago</strong></td>
+                <td>ORD</td>
+                <td>92,187</td>
+                <td>18.5%</td>
+                <td>4.3%</td>
+                <td>24.0</td>
+                <td>33.4</td>
+                <td>41.9</td>
+                <td>42.4</td>
+                <td>$318</td>
+                <td style="text-align: center;">4</td>
+            </tr>
+            <tr>
+                <td><strong>Houston</strong></td>
+                <td>IAH</td>
+                <td>117,330</td>
+                <td>35.7%</td>
+                <td>4.0%</td>
+                <td>32.7</td>
+                <td>36.6</td>
+                <td>55.4</td>
+                <td>55.1</td>
+                <td>$255</td>
+                <td style="text-align: center;">5</td>
+            </tr>
+            <tr>
+                <td><strong>Dallas</strong></td>
+                <td>DFW</td>
+                <td>61,850</td>
+                <td>16.5%</td>
+                <td>3.7%</td>
+                <td>24.1</td>
+                <td>29.2</td>
+                <td>49.7</td>
+                <td>47.8</td>
+                <td>$362</td>
+                <td style="text-align: center;">6</td>
+            </tr>
+            <tr>
+                <td><strong>Miami</strong></td>
+                <td>MIA</td>
+                <td>10,846</td>
+                <td>5.2%</td>
+                <td>3.5%</td>
+                <td>41.4</td>
+                <td>62.8</td>
+                <td>41.3</td>
+                <td>42.2</td>
+                <td>$842</td>
+                <td style="text-align: center;">7</td>
+            </tr>
+            <tr style="background: #800026; color: white; font-weight: bold;">
+                <td>NATIONAL</td>
+                <td>--</td>
+                <td>1,040,340</td>
+                <td>22.7%</td>
+                <td>4.5%</td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td>42.0</td>
+                <td>$363</td>
+                <td>--</td>
+            </tr>
+        </table>
+        </div>
+        
+        <div class="highlight" style="background: #d4edda; border-left-color: #28a745; margin-top: 20px;">
+            <strong>🔑 Key Insights:</strong><br>
+            • <strong>New York:</strong> Largest market (476k HH) + slowest traffic (31.8 km/h) + longest times (72 min) = Best value proposition<br>
+            • <strong>San Francisco:</strong> Highest weighted AGI ($507k) + fastest speeds (61.4 km/h) but smaller market<br>
+            • <strong>Miami:</strong> Highest AGI ($842k) due to ultra-wealthy, but only 6 top 10% zip codes<br>
+            • <strong>Houston:</strong> Highest concentration (35.7% of HH $200k+ in top 10%) - wealth is highly localized
+        </div>
+        
+        <h2>Distance & Travel Time by City</h2>
+        <table style="font-size: 12px;">
+            <tr>
+                <th>City</th>
+                <th>Airport</th>
+                <th>Weighted Dist</th>
+                <th>Median Dist</th>
+                <th>Max Dist</th>
+                <th>Bounding Radius</th>
+                <th>Median Time</th>
+                <th>Avg Speed</th>
+            </tr>
+            <tr>
+                <td><strong>Los Angeles</strong></td>
+                <td>LAX</td>
+                <td>55.3 km</td>
+                <td>44.9 km</td>
+                <td>101.4 km</td>
+                <td>74.9 km</td>
+                <td>52.6 min</td>
+                <td>48.0 km/h</td>
+            </tr>
+            <tr>
+                <td><strong>Miami</strong></td>
+                <td>MIA</td>
+                <td>51.1 km</td>
+                <td>41.4 km</td>
+                <td>77.5 km</td>
+                <td>39.2 km</td>
+                <td>62.8 min</td>
+                <td>41.3 km/h</td>
+            </tr>
+            <tr>
+                <td><strong>New York</strong></td>
+                <td>JFK</td>
+                <td>48.3 km</td>
+                <td>41.9 km</td>
+                <td>138.8 km</td>
+                <td>104.7 km</td>
+                <td>72.2 min</td>
+                <td>34.9 km/h</td>
+            </tr>
+            <tr>
+                <td><strong>Houston</strong></td>
+                <td>IAH</td>
+                <td>46.4 km</td>
+                <td>32.7 km</td>
+                <td>92.4 km</td>
+                <td>77.0 km</td>
+                <td>36.6 min</td>
+                <td>55.4 km/h</td>
+            </tr>
+            <tr>
+                <td><strong>San Francisco</strong></td>
+                <td>SFO</td>
+                <td>39.5 km</td>
+                <td>36.1 km</td>
+                <td>68.2 km</td>
+                <td>53.2 km</td>
+                <td>34.7 min</td>
+                <td>60.4 km/h</td>
+            </tr>
+            <tr>
+                <td><strong>Dallas</strong></td>
+                <td>DFW</td>
+                <td>31.3 km</td>
+                <td>24.1 km</td>
+                <td>57.3 km</td>
+                <td>45.5 km</td>
+                <td>29.2 min</td>
+                <td>49.7 km/h</td>
+            </tr>
+            <tr>
+                <td><strong>Chicago</strong></td>
+                <td>ORD</td>
+                <td>24.8 km</td>
+                <td>24.0 km</td>
+                <td>38.2 km</td>
+                <td>32.5 km</td>
+                <td>33.4 min</td>
+                <td>41.9 km/h</td>
+            </tr>
+        </table>
+        
+        <h2>Weighted Averages by City</h2>
+        <table style="font-size: 12px;">
+            <tr>
+                <th>City</th>
+                <th>Total HH $200k+</th>
+                <th>Weighted Speed (km/h)</th>
+                <th>Simple Avg Speed</th>
+                <th>Weighted AGI ($k)</th>
+                <th>Simple Avg AGI</th>
+            </tr>
+            <tr>
+                <td><strong>San Francisco</strong></td>
+                <td>112,183</td>
+                <td>61.43</td>
+                <td>60.44</td>
+                <td>$507</td>
+                <td>$636</td>
+            </tr>
+            <tr>
+                <td><strong>Houston</strong></td>
+                <td>117,330</td>
+                <td>55.05</td>
+                <td>55.39</td>
+                <td>$255</td>
+                <td>$257</td>
+            </tr>
+            <tr>
+                <td><strong>Dallas</strong></td>
+                <td>61,850</td>
+                <td>47.82</td>
+                <td>49.72</td>
+                <td>$362</td>
+                <td>$357</td>
+            </tr>
+            <tr>
+                <td><strong>Los Angeles</strong></td>
+                <td>169,722</td>
+                <td>44.93</td>
+                <td>47.98</td>
+                <td>$316</td>
+                <td>$365</td>
+            </tr>
+            <tr>
+                <td><strong>Chicago</strong></td>
+                <td>92,187</td>
+                <td>42.44</td>
+                <td>41.94</td>
+                <td>$318</td>
+                <td>$419</td>
+            </tr>
+            <tr>
+                <td><strong>Miami</strong></td>
+                <td>10,846</td>
+                <td>42.16</td>
+                <td>41.32</td>
+                <td>$842</td>
+                <td>$1,377</td>
+            </tr>
+            <tr>
+                <td><strong>New York</strong></td>
+                <td>476,222</td>
+                <td>31.83</td>
+                <td>34.88</td>
+                <td>$370</td>
+                <td>$398</td>
+            </tr>
+            <tr style="background: #f8f8f8; font-weight: bold;">
+                <td>NATIONAL</td>
+                <td>1,040,340</td>
+                <td>42.01</td>
+                <td>42.96</td>
+                <td>$363</td>
+                <td>$419</td>
+            </tr>
+        </table>
+        
+        <h2>Score Distribution</h2>
+        <img src="histogram_all_vs_top10.png" class="chart-img" alt="All vs Top 10%">
+        <img src="histogram_top10_by_city.png" class="chart-img" alt="By City">
+        <img src="histogram_top10_boxplot.png" class="chart-img" alt="Box Plot">
+        <img src="histogram_top10_agi.png" class="chart-img" alt="AGI Distribution">
+        <img src="histogram_top10_scores.png" class="chart-img" alt="Score Distribution by City">
+        
+        <h2>Distance & Radius Analysis</h2>
+        <p>Geodesic distance and travel time analysis for top 10% richest zip codes.</p>
+        <img src="distance_radius_analysis.png" class="chart-img" alt="Distance and Radius Analysis">
+        
+        <h2>Weighted Averages Analysis</h2>
+        <p>
+            <strong>Average 1:</strong> Speed Weighted by (HH200k+ × AGI) = Σ(HH×AGI×Speed) / Σ(HH×AGI)<br>
+            <strong>Average 2:</strong> AGI Weighted by HH200k+ = Σ(HH×AGI) / Σ(HH)
+        </p>
+        <img src="weighted_averages_chart.png" class="chart-img" alt="Weighted Averages Analysis">
+        
+        <h2>HH $200k+ by Region</h2>
+        <p>Sum of all households with income $200,000+ by metropolitan region.</p>
+        <img src="hh200k_by_region_charts.png" class="chart-img" alt="HH200k by Region">
+        
+        <h2>Data Files</h2>
+        <table>
+            <tr>
+                <th>File</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><a href="top10_richest_data.csv">top10_richest_data.csv</a></td>
+                <td>Complete data for all 272 top 10% zip codes</td>
+            </tr>
+            <tr>
+                <td><a href="distance_radius_analysis.csv">distance_radius_analysis.csv</a></td>
+                <td>Distance and radius metrics by city</td>
+            </tr>
+            <tr>
+                <td><a href="weighted_averages_analysis.csv">weighted_averages_analysis.csv</a></td>
+                <td>Weighted speed and AGI averages by city</td>
+            </tr>
+            <tr>
+                <td><a href="hh200k_by_region.csv">hh200k_by_region.csv</a></td>
+                <td>HH $200k+ sums by region</td>
+            </tr>
+        </table>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
+            Generated: 2025-11-26<br>
+            Data: IRS SOI 2022, Census ACS 5yr 2022, Google Distance Matrix API<br>
+            <strong>Paper:</strong> <a href="../paper/helicopter_market_analysis.tex">LaTeX Paper (helicopter_market_analysis.tex)</a>
+        </div>
+    </div>
+</body>
+</html>
+    

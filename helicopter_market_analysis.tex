@@ -1,0 +1,868 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+
+\geometry{margin=1in}
+
+% Custom colors
+\definecolor{darkblue}{RGB}{12,44,132}
+\definecolor{darkred}{RGB}{128,0,38}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    urlcolor=darkblue,
+    citecolor=darkblue
+}
+
+\title{\textbf{Geospatial Wealth Analysis for Helicopter Operations Market Entry}\\[0.5em]
+\large A Multi-Factor Scoring Methodology for Identifying\\High-Value Urban Helicopter Markets in the United States}
+
+\author{
+Strategic Market Analysis\\
+GeoEco Analytics Division
+}
+
+\date{November 2024}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a comprehensive methodology for identifying optimal urban markets for helicopter operations in the United States. We develop a weighted geometric scoring system that integrates multiple wealth indicators—IRS tax data, household income distributions, population density, and travel time to major airports—to rank zip codes across seven major metropolitan areas. Using global normalization techniques, we ensure cross-city comparability and identify the top 10\% wealthiest regions that represent the most promising markets for urban air mobility services. Our analysis reveals that New York, Los Angeles, and San Francisco contain the highest concentrations of potential helicopter service customers, with distinct spatial patterns of wealth distribution relative to airport accessibility. The methodology provides actionable insights for market entry strategy, identifying specific zip codes with optimal combinations of high wealth concentration and airport proximity.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+
+The urban air mobility (UAM) market is experiencing rapid growth, driven by increasing traffic congestion, time-sensitive business travelers, and the emergence of new vertical takeoff and landing (VTOL) technologies. For helicopter operators seeking to enter or expand in the U.S. market, identifying optimal geographic locations is critical for business success.
+
+This study addresses the fundamental question: \textbf{Which metropolitan areas and specific zip codes offer the greatest potential for helicopter operations?}
+
+We hypothesize that the ideal markets for helicopter services are characterized by:
+\begin{enumerate}
+    \item \textbf{High wealth concentration}: Helicopter travel is a premium service; customers must have significant disposable income
+    \item \textbf{Significant travel time to airports}: The value proposition of helicopter transfer increases with ground travel time
+    \item \textbf{Large population of high-income households}: Market size matters for sustainable operations
+    \item \textbf{Density of wealthy households}: Operational efficiency improves with customer clustering
+\end{enumerate}
+
+Our methodology integrates these factors into a single composite score using a weighted geometric mean, enabling systematic comparison across 2,716 zip codes in seven major U.S. metropolitan areas.
+
+%==============================================================================
+\section{Literature Review and Market Context}
+%==============================================================================
+
+\subsection{Urban Air Mobility Market}
+The helicopter charter and urban air mobility market in the United States is estimated at approximately \$2.3 billion annually, with growth projections of 8-12\% per year. Key market segments include:
+\begin{itemize}
+    \item Airport transfers for business executives
+    \item Inter-city transportation in congested corridors
+    \item Real estate and property tours
+    \item Medical emergency services
+    \item Tourism and sightseeing
+\end{itemize}
+
+\subsection{Customer Demographics}
+Research indicates that the typical helicopter charter customer has:
+\begin{itemize}
+    \item Annual household income exceeding \$200,000
+    \item Adjusted Gross Income (AGI) in the top 5\% nationally
+    \item Time-sensitive professional or business commitments
+    \item Residence in premium zip codes with longer commute times
+\end{itemize}
+
+%==============================================================================
+\section{Methodology}
+%==============================================================================
+
+\subsection{Scoring Framework}
+
+We developed a weighted geometric mean scoring system that combines four normalized variables:
+
+\begin{equation}
+\text{Score} = \left( \text{IRS}^{0.50} \times \text{Time}^{2 \times 0.20} \times \text{Pop200k}^{0.20} \times \text{Density}^{0.10} \right)
+\label{eq:score}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \textbf{IRS} = IRS Wealth Proxy (normalized 0-1)
+    \item \textbf{Time} = Travel time to airport, squared (normalized 0-1)
+    \item \textbf{Pop200k} = Number of households with income $\geq$ \$200,000 (normalized 0-1)
+    \item \textbf{Density} = Households \$200k+ per km² (normalized 0-1)
+\end{itemize}
+
+\subsection{Weight Justification}
+
+The weights were assigned based on business relevance:
+
+\begin{table}[H]
+\centering
+\caption{Score Component Weights and Rationale}
+\begin{tabular}{lcp{8cm}}
+\toprule
+\textbf{Component} & \textbf{Weight} & \textbf{Rationale} \\
+\midrule
+IRS Wealth Proxy & 50\% & Comprehensive measure of actual wealth including capital gains, dividends, business income \\
+Travel Time² & 20\% & Squared to emphasize exclusivity; longer times to airport indicate both wealth and value proposition \\
+Pop \$200k+ & 20\% & Market size indicator; absolute number of potential customers \\
+Density & 10\% & Operational efficiency; clustered customers reduce service costs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{IRS Wealth Proxy Composition}
+
+The IRS Wealth Proxy is a composite index derived from IRS Statistics of Income (SOI) data:
+
+\begin{equation}
+\text{IRS Wealth} = \sum_{i} w_i \cdot \text{Norm}\left(\frac{\text{Variable}_i}{\text{NumReturns}}\right)
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{IRS Wealth Proxy Components}
+\begin{tabular}{lc}
+\toprule
+\textbf{Variable} & \textbf{Weight} \\
+\midrule
+Adjusted Gross Income (AGI) per return & 20\% \\
+Capital Gains per return & 20\% \\
+Dividends per return & 15\% \\
+Interest Income per return & 10\% \\
+Business Income per return & 10\% \\
+Real Estate Taxes per return & 10\% \\
+Charitable Contributions per return & 10\% \\
+Retirement Income per return & 5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Global Normalization}
+
+A critical methodological choice was implementing \textbf{global normalization} across all cities, rather than normalizing within each city. This ensures cross-city comparability:
+
+\begin{equation}
+\text{Norm}(x) = \frac{x - \min_{\text{global}}}{\max_{\text{global}} - \min_{\text{global}}}
+\end{equation}
+
+Where $\min_{\text{global}}$ and $\max_{\text{global}}$ are calculated across all 2,716 zip codes in the study.
+
+\subsection{Why Geometric Mean?}
+
+The geometric mean was chosen over arithmetic mean because:
+\begin{enumerate}
+    \item It penalizes extreme imbalances (e.g., high wealth but zero travel time)
+    \item It naturally handles multiplicative relationships between factors
+    \item A zip code needs \textit{all} factors to be reasonably high to achieve a high score
+    \item It is more robust to outliers in individual variables
+\end{enumerate}
+
+%==============================================================================
+\section{Data Sources}
+%==============================================================================
+
+\subsection{Geographic Data}
+\begin{itemize}
+    \item \textbf{Source}: U.S. Census Bureau TIGER/Line Shapefiles
+    \item \textbf{Geography}: Zip Code Tabulation Areas (ZCTA) 2022
+    \item \textbf{Coverage}: 33,791 ZCTAs nationally
+\end{itemize}
+
+\subsection{IRS Tax Data}
+\begin{itemize}
+    \item \textbf{Source}: IRS Statistics of Income (SOI) Individual Income Tax Data
+    \item \textbf{Year}: 2022 (latest available)
+    \item \textbf{Variables}: AGI, dividends, capital gains, business income, real estate taxes, charitable contributions
+    \item \textbf{Records}: 166,131 zip code-level aggregations
+\end{itemize}
+
+\subsection{Census Demographic Data}
+\begin{itemize}
+    \item \textbf{Source}: American Community Survey (ACS) 5-Year Estimates
+    \item \textbf{Year}: 2022
+    \item \textbf{Variables}: B19001\_017E (Households with income \$200,000+), B01003\_001E (Total Population)
+    \item \textbf{API}: Census Bureau API
+\end{itemize}
+
+\subsection{Travel Time Data}
+\begin{itemize}
+    \item \textbf{Source}: Google Distance Matrix API
+    \item \textbf{Mode}: Driving with traffic (pessimistic scenario)
+    \item \textbf{Departure}: Real-time traffic conditions
+    \item \textbf{Destinations}: Major airports (LAX, JFK, ORD, DFW, IAH, MIA, SFO)
+\end{itemize}
+
+\subsection{Airport Data}
+\begin{itemize}
+    \item \textbf{Source}: FAA Airport Data (all-airport-data.xlsx)
+    \item \textbf{Coverage}: 19,768 facilities including airports, heliports, seaplane bases
+\end{itemize}
+
+%==============================================================================
+\section{Study Area}
+%==============================================================================
+
+The analysis covers seven major U.S. metropolitan areas:
+
+\begin{table}[H]
+\centering
+\caption{Metropolitan Areas Analyzed}
+\begin{tabular}{llccr}
+\toprule
+\textbf{City} & \textbf{Airport} & \textbf{Radius (km)} & \textbf{Zip Codes} & \textbf{Population} \\
+\midrule
+New York & JFK & 180 & 924 & 20,061,247 \\
+Los Angeles & LAX & 100 & 449 & 15,791,145 \\
+Chicago & ORD & 100 & 339 & 8,775,140 \\
+San Francisco & SFO & 100 & 278 & 7,314,003 \\
+Dallas & DFW & 100 & 299 & 7,887,553 \\
+Houston & IAH & 100 & 261 & 7,259,236 \\
+Miami & MIA & 100 & 166 & 5,499,399 \\
+\midrule
+\textbf{Total} & & & \textbf{2,716} & \textbf{72,587,723} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note: New York's radius was extended to 180 km to include Long Island and the Hamptons, recognized as significant wealth concentrations.
+
+%==============================================================================
+\section{Results}
+%==============================================================================
+
+\subsection{City-Level Rankings}
+
+\begin{table}[H]
+\centering
+\caption{Geometric Score by Metropolitan Area}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{City} & \textbf{Mean} & \textbf{Median} & \textbf{Std Dev} & \textbf{Top Zip} & \textbf{Avg Travel} \\
+\midrule
+New York & 5.6\% & 4.6\% & 4.7\% & 10022 & 73 min \\
+Los Angeles & 5.0\% & 4.1\% & 3.8\% & 92625 & 57 min \\
+San Francisco & 4.8\% & 4.6\% & 3.2\% & 94301 & 46 min \\
+Chicago & 4.3\% & 3.5\% & 3.3\% & 60611 & 50 min \\
+Houston & 4.0\% & 2.7\% & 4.1\% & 77024 & 52 min \\
+Dallas & 3.7\% & 3.0\% & 3.2\% & 75225 & 51 min \\
+Miami & 3.5\% & 2.7\% & 2.8\% & 33109 & 49 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{High-Income Population Distribution}
+
+\begin{table}[H]
+\centering
+\caption{Households with Income $\geq$ \$200,000}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{City} & \textbf{HH \$200k+} & \textbf{Population} & \textbf{\% High Income} & \textbf{Score} \\
+\midrule
+New York & 1,491,245 & 20,061,247 & 7.43\% & 5.6\% \\
+Los Angeles & 840,820 & 15,791,145 & 5.32\% & 5.0\% \\
+San Francisco & 836,298 & 7,314,003 & \textbf{11.43\%} & 4.8\% \\
+Chicago & 499,378 & 8,775,140 & 5.69\% & 4.3\% \\
+Dallas & 375,226 & 7,887,553 & 4.76\% & 3.7\% \\
+Houston & 328,457 & 7,259,236 & 4.52\% & 4.0\% \\
+Miami & 209,483 & 5,499,399 & 3.81\% & 3.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key Finding}: The correlation between total HH \$200k+ and mean score is \textbf{0.962}, indicating our methodology effectively captures market potential.
+
+\subsection{Top 10\% Richest Zip Codes}
+
+Filtering for the 90th percentile (Score $\geq$ 9.48\%), we identify 272 zip codes representing the premium helicopter market:
+
+\begin{table}[H]
+\centering
+\caption{Top 10\% Richest Zip Codes by City}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{City} & \textbf{Top 10\% Zips} & \textbf{HH \$200k+} & \textbf{HH/Zip} & \textbf{\% of City} \\
+\midrule
+New York & 132 & 476,222 & 3,608 & 31.9\% \\
+Los Angeles & 46 & 169,722 & 3,690 & 20.2\% \\
+Houston & 28 & 117,330 & 4,190 & 35.7\% \\
+San Francisco & 23 & 112,183 & 4,878 & 13.4\% \\
+Chicago & 20 & 92,187 & 4,609 & 18.5\% \\
+Dallas & 17 & 61,850 & 3,638 & 16.5\% \\
+Miami & 6 & 10,846 & 1,808 & 5.2\% \\
+\midrule
+\textbf{National} & \textbf{272} & \textbf{1,040,340} & \textbf{3,825} & \textbf{22.7\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Distance and Travel Time Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Geodesic Distance Analysis - Top 10\% Zip Codes}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{City} & \textbf{Weighted Dist} & \textbf{Median Dist} & \textbf{Max Dist} & \textbf{Radius} & \textbf{Median Time} \\
+\midrule
+Los Angeles & 55.3 km & 44.9 km & 101.4 km & 74.9 km & 52.6 min \\
+Miami & 51.1 km & 41.4 km & 77.5 km & 39.2 km & 62.8 min \\
+New York & 48.3 km & 41.9 km & 138.8 km & 104.7 km & 72.2 min \\
+Houston & 46.4 km & 32.7 km & 92.4 km & 77.0 km & 36.6 min \\
+San Francisco & 39.5 km & 36.1 km & 68.2 km & 53.2 km & 34.7 min \\
+Dallas & 31.3 km & 24.1 km & 57.3 km & 45.5 km & 29.2 min \\
+Chicago & 24.8 km & 24.0 km & 38.2 km & 32.5 km & 33.4 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Average Speed Analysis}
+
+The effective travel speed (distance/time) reveals traffic congestion patterns:
+
+\begin{table}[H]
+\centering
+\caption{Weighted Average Speed to Airport}
+\begin{tabular}{lcc}
+\toprule
+\textbf{City} & \textbf{Weighted Speed} & \textbf{Interpretation} \\
+\midrule
+San Francisco & 61.4 km/h & Best traffic conditions \\
+Houston & 55.1 km/h & Good highway access \\
+Dallas & 47.8 km/h & Moderate congestion \\
+Los Angeles & 44.9 km/h & Significant congestion \\
+Chicago & 42.4 km/h & Urban density effects \\
+Miami & 42.2 km/h & Tourist traffic impact \\
+New York & 31.8 km/h & \textbf{Severe congestion} \\
+\midrule
+\textbf{National} & \textbf{42.0 km/h} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Strategic Implication}: New York's severe congestion (31.8 km/h average) creates the strongest value proposition for helicopter services—the time savings are most dramatic.
+
+\subsection{Wealth-Weighted AGI Analysis}
+
+\begin{table}[H]
+\centering
+\caption{AGI Weighted by Household Count}
+\begin{tabular}{lrr}
+\toprule
+\textbf{City} & \textbf{Total HH \$200k+} & \textbf{Weighted AGI} \\
+\midrule
+Miami & 10,846 & \$842 \\
+San Francisco & 112,183 & \$507 \\
+New York & 476,222 & \$370 \\
+Dallas & 61,850 & \$362 \\
+Chicago & 92,187 & \$318 \\
+Los Angeles & 169,722 & \$316 \\
+Houston & 117,330 & \$255 \\
+\midrule
+\textbf{National} & \textbf{1,040,340} & \textbf{\$363} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note: AGI values are in thousands of dollars. Miami's extremely high weighted AGI (\$842k) reflects the presence of ultra-high-net-worth individuals (Fisher Island, Star Island).
+
+%==============================================================================
+\section{Top Zip Codes for Helicopter Operations}
+%==============================================================================
+
+Based on our analysis, we identify the following zip codes as highest priority for helicopter operations:
+
+\subsection{New York Metropolitan Area}
+\begin{enumerate}
+    \item \textbf{10022} (Midtown East/Sutton Place) - Score: 33.4\%
+    \item \textbf{10021} (Upper East Side) - Score: 27.8\%
+    \item \textbf{10023} (Upper West Side) - Score: 26.1\%
+    \item \textbf{10028} (Upper East Side) - Score: 25.3\%
+    \item \textbf{10128} (Yorkville) - Score: 24.6\%
+\end{enumerate}
+
+\subsection{Los Angeles Metropolitan Area}
+\begin{enumerate}
+    \item \textbf{92625} (Corona del Mar) - Score: 21.8\%
+    \item \textbf{90210} (Beverly Hills) - Score: 19.2\%
+    \item \textbf{90402} (Santa Monica) - Score: 18.7\%
+    \item \textbf{90049} (Brentwood) - Score: 18.1\%
+    \item \textbf{92660} (Newport Beach) - Score: 17.9\%
+\end{enumerate}
+
+\subsection{San Francisco Bay Area}
+\begin{enumerate}
+    \item \textbf{94301} (Palo Alto) - Score: 19.4\%
+    \item \textbf{94027} (Atherton) - Score: 18.6\%
+    \item \textbf{94022} (Los Altos) - Score: 17.2\%
+    \item \textbf{94123} (Marina District) - Score: 16.8\%
+    \item \textbf{94111} (Financial District) - Score: 16.1\%
+\end{enumerate}
+
+%==============================================================================
+\section{Strategic Recommendations}
+%==============================================================================
+
+\subsection{Market Entry Priority}
+
+Based on our analysis, we recommend the following market entry sequence:
+
+\begin{enumerate}
+    \item \textbf{New York (Priority 1)}
+    \begin{itemize}
+        \item Largest absolute market (476k HH \$200k+ in top 10\%)
+        \item Highest travel time value proposition (72 min average)
+        \item Severe congestion creates compelling time savings
+        \item Established heliport infrastructure (East River, West 30th)
+    \end{itemize}
+    
+    \item \textbf{Los Angeles (Priority 2)}
+    \begin{itemize}
+        \item Second largest market (170k HH \$200k+ in top 10\%)
+        \item Geographic spread favors helicopter utility
+        \item Strong entertainment/business executive base
+        \item Multiple destination airports (LAX, VNY, SNA)
+    \end{itemize}
+    
+    \item \textbf{San Francisco (Priority 3)}
+    \begin{itemize}
+        \item Highest wealth concentration (11.4\% population \$200k+)
+        \item Tech executive customer base
+        \item Compact geography efficient for operations
+        \item Strong SFO-Peninsula corridor demand
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Service Design Recommendations}
+
+\begin{table}[H]
+\centering
+\caption{Recommended Service Parameters by Market}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Parameter} & \textbf{New York} & \textbf{Los Angeles} & \textbf{San Francisco} \\
+\midrule
+Primary Route & Manhattan-JFK & Beverly Hills-LAX & Palo Alto-SFO \\
+Flight Time & 8-10 min & 12-15 min & 10-12 min \\
+Ground Time Saved & 60+ min & 45+ min & 25+ min \\
+Target Price & \$250-350 & \$200-300 & \$175-250 \\
+Fleet Requirement & 3-4 aircraft & 2-3 aircraft & 2 aircraft \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Limitations and Future Work}
+%==============================================================================
+
+\subsection{Limitations}
+\begin{enumerate}
+    \item Travel times reflect a single point-in-time measurement; seasonal/daily variation not captured
+    \item IRS data is aggregated at zip code level; individual wealth distribution unknown
+    \item Analysis excludes corporate/business helicopter demand
+    \item Real estate values not directly incorporated (correlated with IRS data)
+\end{enumerate}
+
+\subsection{Future Research}
+\begin{enumerate}
+    \item Integration of corporate headquarters locations and business traveler patterns
+    \item Analysis of existing heliport locations and capacity constraints
+    \item Competitive analysis of current helicopter operators
+    \item Seasonal demand modeling for tourism-heavy markets
+    \item eVTOL (electric vertical takeoff and landing) market projections
+\end{enumerate}
+
+%==============================================================================
+\section{Conclusion}
+%==============================================================================
+
+This study presents a rigorous, data-driven methodology for identifying optimal markets for helicopter operations in the United States. Our weighted geometric scoring system—incorporating IRS wealth data, travel times, household income distributions, and population density—provides a comprehensive framework for market assessment.
+
+Key findings include:
+\begin{itemize}
+    \item \textbf{New York} offers the largest addressable market with 476,000 high-income households in premium zip codes and the strongest value proposition due to severe traffic congestion
+    \item \textbf{San Francisco} has the highest concentration of wealth (11.4\% of population earning \$200k+) despite smaller absolute numbers
+    \item The \textbf{Top 10\%} of zip codes contain \textbf{22.7\%} of all high-income households, indicating significant geographic concentration
+    \item \textbf{Travel time to airport} is a critical differentiator, with New York averaging 72 minutes and speeds of only 32 km/h
+\end{itemize}
+
+The methodology developed here can be extended to additional metropolitan areas and updated as new data becomes available, providing a repeatable framework for strategic market analysis in the urban air mobility sector.
+
+%==============================================================================
+\section{Consolidated City Data}
+%==============================================================================
+
+The following tables present all key metrics consolidated by metropolitan area for easy reference and comparison.
+
+\begin{table}[H]
+\centering
+\caption{Consolidated City Metrics - Part 1: Market Size \& Score}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{City} & \textbf{All} & \textbf{Top 10\%} & \textbf{All HH} & \textbf{Top 10\%} & \textbf{Mean} & \textbf{Median} & \textbf{Top} \\
+ & \textbf{Zips} & \textbf{Zips} & \textbf{\$200k+} & \textbf{HH \$200k+} & \textbf{Score} & \textbf{Score} & \textbf{Zip} \\
+\midrule
+New York & 924 & 132 & 1,491,245 & 476,222 & 5.6\% & 4.6\% & 10022 \\
+Los Angeles & 449 & 46 & 840,820 & 169,722 & 5.0\% & 4.1\% & 92625 \\
+San Francisco & 278 & 23 & 836,298 & 112,183 & 4.8\% & 4.6\% & 94301 \\
+Chicago & 339 & 20 & 499,378 & 92,187 & 4.3\% & 3.5\% & 60611 \\
+Houston & 261 & 28 & 328,457 & 117,330 & 4.0\% & 2.7\% & 77024 \\
+Dallas & 299 & 17 & 375,226 & 61,850 & 3.7\% & 3.0\% & 75225 \\
+Miami & 166 & 6 & 209,483 & 10,846 & 3.5\% & 2.7\% & 33109 \\
+\midrule
+\textbf{Total} & \textbf{2,716} & \textbf{272} & \textbf{4,580,907} & \textbf{1,040,340} & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\label{tab:consolidated1}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Consolidated City Metrics - Part 2: Population \& Concentration}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{City} & \textbf{Total} & \textbf{Top 10\%} & \textbf{\% High} & \textbf{\% HH in} & \textbf{HH/Zip} & \textbf{HH/Zip} \\
+ & \textbf{Population} & \textbf{Population} & \textbf{Income} & \textbf{Top 10\%} & \textbf{(All)} & \textbf{(Top 10\%)} \\
+\midrule
+New York & 20,061,247 & 2,742,799 & 7.43\% & 31.9\% & 1,614 & 3,608 \\
+Los Angeles & 15,791,145 & 1,230,158 & 5.32\% & 20.2\% & 1,873 & 3,690 \\
+San Francisco & 7,314,003 & 551,043 & 11.43\% & 13.4\% & 3,008 & 4,878 \\
+Chicago & 8,775,140 & 586,886 & 5.69\% & 18.5\% & 1,473 & 4,609 \\
+Houston & 7,259,236 & 1,055,239 & 4.52\% & 35.7\% & 1,258 & 4,190 \\
+Dallas & 7,887,553 & 482,885 & 4.76\% & 16.5\% & 1,255 & 3,638 \\
+Miami & 5,499,399 & 92,592 & 3.81\% & 5.2\% & 1,262 & 1,808 \\
+\midrule
+\textbf{Total} & \textbf{72,587,723} & \textbf{6,741,602} & -- & \textbf{22.7\%} & \textbf{1,687} & \textbf{3,825} \\
+\bottomrule
+\end{tabular}
+\label{tab:consolidated2}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Consolidated City Metrics - Part 3: Distance \& Travel Time}
+\small
+\begin{tabular}{lcrrrrrrr}
+\toprule
+\textbf{City} & \textbf{Airport} & \textbf{Weighted} & \textbf{Median} & \textbf{Max} & \textbf{Bounding} & \textbf{Median} & \textbf{Avg} \\
+ & & \textbf{Dist (km)} & \textbf{Dist (km)} & \textbf{Dist (km)} & \textbf{Radius (km)} & \textbf{Time (min)} & \textbf{Speed (km/h)} \\
+\midrule
+New York & JFK & 48.3 & 41.9 & 138.8 & 104.7 & 72.2 & 34.9 \\
+Los Angeles & LAX & 55.3 & 44.9 & 101.4 & 74.9 & 52.6 & 48.0 \\
+San Francisco & SFO & 39.5 & 36.1 & 68.2 & 53.2 & 34.7 & 60.4 \\
+Chicago & ORD & 24.8 & 24.0 & 38.2 & 32.5 & 33.4 & 41.9 \\
+Houston & IAH & 46.4 & 32.7 & 92.4 & 77.0 & 36.6 & 55.4 \\
+Dallas & DFW & 31.3 & 24.1 & 57.3 & 45.5 & 29.2 & 49.7 \\
+Miami & MIA & 51.1 & 41.4 & 77.5 & 39.2 & 62.8 & 41.3 \\
+\bottomrule
+\end{tabular}
+\label{tab:consolidated3}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Consolidated City Metrics - Part 4: Weighted Averages \& AGI}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{City} & \textbf{Weighted} & \textbf{Simple Avg} & \textbf{Weighted} & \textbf{Simple Avg} & \textbf{Median} & \textbf{Centroid to} \\
+ & \textbf{Speed (km/h)} & \textbf{Speed (km/h)} & \textbf{AGI (\$k)} & \textbf{AGI (\$k)} & \textbf{AGI (\$k)} & \textbf{Airport (km)} \\
+\midrule
+New York & 31.83 & 34.88 & \$370 & \$398 & \$343 & 25.2 \\
+Los Angeles & 44.93 & 47.98 & \$316 & \$365 & \$322 & 27.6 \\
+San Francisco & 61.43 & 60.44 & \$507 & \$636 & \$457 & 16.9 \\
+Chicago & 42.44 & 41.94 & \$318 & \$419 & \$322 & 10.1 \\
+Houston & 55.05 & 55.39 & \$255 & \$257 & \$205 & 30.5 \\
+Dallas & 47.82 & 49.72 & \$362 & \$357 & \$279 & 11.4 \\
+Miami & 42.16 & 41.32 & \$842 & \$1,377 & \$803 & 39.1 \\
+\midrule
+\textbf{National} & \textbf{42.01} & \textbf{42.96} & \textbf{\$363} & \textbf{\$419} & \textbf{\$341} & -- \\
+\bottomrule
+\end{tabular}
+\label{tab:consolidated4}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Complete City Summary - Key Metrics for Helicopter Operations}
+\footnotesize
+\begin{tabular}{l|rrr|rr|rr|r}
+\toprule
+\textbf{City} & \textbf{Score} & \textbf{HH} & \textbf{Conc.} & \textbf{Med. Time} & \textbf{Med. Dist} & \textbf{W. Speed} & \textbf{W. AGI} & \textbf{Priority} \\
+ & \textbf{Mean} & \textbf{Top 10\%} & \textbf{Ratio} & \textbf{(min)} & \textbf{(km)} & \textbf{(km/h)} & \textbf{(\$k)} & \textbf{Rank} \\
+\midrule
+New York & 5.6\% & 476,222 & 31.9\% & 72.2 & 41.9 & 31.8 & \$370 & \textbf{1} \\
+Los Angeles & 5.0\% & 169,722 & 20.2\% & 52.6 & 44.9 & 44.9 & \$316 & \textbf{2} \\
+San Francisco & 4.8\% & 112,183 & 13.4\% & 34.7 & 36.1 & 61.4 & \$507 & \textbf{3} \\
+Chicago & 4.3\% & 92,187 & 18.5\% & 33.4 & 24.0 & 42.4 & \$318 & 4 \\
+Houston & 4.0\% & 117,330 & 35.7\% & 36.6 & 32.7 & 55.1 & \$255 & 5 \\
+Dallas & 3.7\% & 61,850 & 16.5\% & 29.2 & 24.1 & 47.8 & \$362 & 6 \\
+Miami & 3.5\% & 10,846 & 5.2\% & 62.8 & 41.4 & 42.2 & \$842 & 7 \\
+\bottomrule
+\end{tabular}
+\label{tab:complete_summary}
+\end{table}
+
+\textbf{Key Observations:}
+\begin{itemize}
+    \item \textbf{New York} has the largest market (476k HH \$200k+ in top 10\%), slowest traffic (31.8 km/h), and longest travel times (72 min) -- strongest value proposition for helicopter services
+    \item \textbf{San Francisco} has highest AGI per return (\$507k weighted) and fastest speeds (61 km/h), but smaller absolute market
+    \item \textbf{Miami} has highest AGI (\$842k weighted) due to ultra-wealthy residents, but smallest top 10\% presence (only 6 zips)
+    \item \textbf{Houston} has highest concentration ratio (35.7\% of HH \$200k+ in top 10\%) -- wealth is highly localized
+\end{itemize}
+
+%==============================================================================
+\section*{Appendix A: Technical Implementation}
+%==============================================================================
+
+\subsection*{Software and Tools}
+\begin{itemize}
+    \item Python 3.13 with pandas, geopandas, folium
+    \item Census Bureau API for demographic data
+    \item Google Distance Matrix API for travel times
+    \item Matplotlib for statistical visualizations
+\end{itemize}
+
+\subsection*{Data Processing Pipeline}
+\begin{enumerate}
+    \item Load ZCTA shapefiles and calculate area, centroids
+    \item Fetch Census ACS data via API
+    \item Process IRS SOI data and calculate per-return metrics
+    \item Query Google Distance Matrix API for travel times
+    \item Apply global normalization across all cities
+    \item Calculate geometric scores
+    \item Generate maps and statistical reports
+\end{enumerate}
+
+\subsection*{Reproducibility}
+All code and data are available in the project repository. The analysis can be reproduced by running:
+\begin{verbatim}
+python geometric_score_all_cities.py
+python top10_richest_analysis.py
+\end{verbatim}
+
+%==============================================================================
+\section*{Appendix B: Detailed Data Tables by Analysis Type}
+%==============================================================================
+
+\subsection*{B.1 Distance and Radius Analysis - Top 10\% Zip Codes}
+
+\begin{table}[H]
+\centering
+\caption{Geodesic Distance Metrics by Metropolitan Area}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{City} & \textbf{Airport} & \textbf{Zips} & \textbf{Weighted} & \textbf{Median} & \textbf{Max} & \textbf{Radius} & \textbf{Median} \\
+ & & & \textbf{Dist (km)} & \textbf{Dist (km)} & \textbf{Dist (km)} & \textbf{(km)} & \textbf{Time (min)} \\
+\midrule
+Los Angeles & LAX & 46 & 55.3 & 44.9 & 101.4 & 74.9 & 52.6 \\
+Miami & MIA & 6 & 51.1 & 41.4 & 77.5 & 39.2 & 62.8 \\
+New York & JFK & 132 & 48.3 & 41.9 & 138.8 & 104.7 & 72.2 \\
+Houston & IAH & 28 & 46.4 & 32.7 & 92.4 & 77.0 & 36.6 \\
+San Francisco & SFO & 23 & 39.5 & 36.1 & 68.2 & 53.2 & 34.7 \\
+Dallas & DFW & 17 & 31.3 & 24.1 & 57.3 & 45.5 & 29.2 \\
+Chicago & ORD & 20 & 24.8 & 24.0 & 38.2 & 32.5 & 33.4 \\
+\bottomrule
+\end{tabular}
+\label{tab:distance}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Detailed Geodesic Analysis}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{City} & \textbf{Min Dist} & \textbf{Mean Dist} & \textbf{Max Dist} & \textbf{Spread} & \textbf{Avg Speed} \\
+ & \textbf{(km)} & \textbf{(km)} & \textbf{(km)} & \textbf{(km)} & \textbf{(km/h)} \\
+\midrule
+Los Angeles & 5.6 & 44.8 & 101.4 & 149.9 & 48.0 \\
+New York & 15.3 & 43.2 & 138.8 & 209.4 & 34.9 \\
+Chicago & 19.1 & 24.2 & 38.2 & 65.0 & 41.9 \\
+Dallas & 10.2 & 27.4 & 57.3 & 91.0 & 49.7 \\
+Houston & 22.7 & 40.4 & 92.4 & 153.9 & 55.4 \\
+Miami & 15.3 & 43.4 & 77.5 & 78.5 & 41.3 \\
+San Francisco & 16.0 & 36.7 & 68.2 & 106.4 & 60.4 \\
+\bottomrule
+\end{tabular}
+\label{tab:geodesic}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Rich Region Centroids}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{City} & \textbf{Centroid Lat} & \textbf{Centroid Lon} & \textbf{Dist to Airport (km)} \\
+\midrule
+Los Angeles & 33.8429 & -118.1338 & 27.6 \\
+New York & 40.8506 & -73.8933 & 25.2 \\
+Chicago & 41.9657 & -87.7861 & 10.1 \\
+Dallas & 32.8782 & -96.9212 & 11.4 \\
+Houston & 29.7500 & -95.4905 & 30.5 \\
+Miami & 26.1131 & -80.1178 & 39.1 \\
+San Francisco & 37.6039 & -122.1882 & 16.9 \\
+\bottomrule
+\end{tabular}
+\label{tab:centroids}
+\end{table}
+
+\subsection*{B.2 Weighted Averages Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Average 1: Speed Weighted by (HH200k+ $\times$ AGI)}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{City} & \textbf{Zips} & \textbf{Weighted Speed} & \textbf{Simple Avg} & \textbf{Median} & \textbf{Difference} \\
+ & & \textbf{(km/h)} & \textbf{(km/h)} & \textbf{(km/h)} & \textbf{(km/h)} \\
+\midrule
+San Francisco & 23 & 61.43 & 60.44 & 60.42 & +0.99 \\
+Houston & 28 & 55.05 & 55.39 & 55.38 & -0.34 \\
+Dallas & 17 & 47.82 & 49.72 & 48.72 & -1.90 \\
+Los Angeles & 46 & 44.93 & 47.98 & 47.61 & -3.05 \\
+Chicago & 20 & 42.44 & 41.94 & 41.25 & +0.49 \\
+Miami & 6 & 42.16 & 41.32 & 44.53 & +0.85 \\
+New York & 132 & 31.83 & 34.88 & 34.23 & -3.06 \\
+\midrule
+\textbf{National} & \textbf{272} & \textbf{42.01} & \textbf{42.96} & \textbf{41.19} & -- \\
+\bottomrule
+\end{tabular}
+\label{tab:weighted_speed}
+\end{table}
+
+Formula: $\text{Weighted Speed} = \frac{\sum(\text{HH200k+} \times \text{AGI} \times \text{Speed})}{\sum(\text{HH200k+} \times \text{AGI})}$
+
+\begin{table}[H]
+\centering
+\caption{Average 2: AGI Weighted by HH200k+}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{City} & \textbf{Total HH200k+} & \textbf{Weighted AGI} & \textbf{Simple Avg} & \textbf{Median} \\
+ & & \textbf{(\$k)} & \textbf{(\$k)} & \textbf{(\$k)} \\
+\midrule
+Miami & 10,846 & \$842 & \$1,377 & \$803 \\
+San Francisco & 112,183 & \$507 & \$636 & \$457 \\
+New York & 476,222 & \$370 & \$398 & \$343 \\
+Dallas & 61,850 & \$362 & \$357 & \$279 \\
+Chicago & 92,187 & \$318 & \$419 & \$322 \\
+Los Angeles & 169,722 & \$316 & \$365 & \$322 \\
+Houston & 117,330 & \$255 & \$257 & \$205 \\
+\midrule
+\textbf{National} & \textbf{1,040,340} & \textbf{\$363} & \textbf{\$419} & \textbf{\$341} \\
+\bottomrule
+\end{tabular}
+\label{tab:weighted_agi}
+\end{table}
+
+Formula: $\text{Weighted AGI} = \frac{\sum(\text{HH200k+} \times \text{AGI})}{\sum(\text{HH200k+})}$
+
+\subsection*{B.3 HH \$200k+ by Region}
+
+\begin{table}[H]
+\centering
+\caption{Top 10\% Zip Codes - HH \$200k+ by Region}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{City} & \textbf{Zips} & \textbf{HH \$200k+} & \textbf{Population} & \textbf{HH/Zip} & \textbf{\% of City} \\
+\midrule
+New York & 132 & 476,222 & 2,742,799 & 3,608 & 31.9\% \\
+Los Angeles & 46 & 169,722 & 1,230,158 & 3,690 & 20.2\% \\
+Houston & 28 & 117,330 & 1,055,239 & 4,190 & 35.7\% \\
+San Francisco & 23 & 112,183 & 551,043 & 4,878 & 13.4\% \\
+Chicago & 20 & 92,187 & 586,886 & 4,609 & 18.5\% \\
+Dallas & 17 & 61,850 & 482,885 & 3,638 & 16.5\% \\
+Miami & 6 & 10,846 & 92,592 & 1,808 & 5.2\% \\
+\midrule
+\textbf{National} & \textbf{272} & \textbf{1,040,340} & \textbf{6,741,602} & \textbf{3,825} & \textbf{22.7\%} \\
+\bottomrule
+\end{tabular}
+\label{tab:hh200k_top10}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{All Zip Codes - HH \$200k+ by Region (for comparison)}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{City} & \textbf{Zips} & \textbf{HH \$200k+} & \textbf{Population} & \textbf{HH/Zip} \\
+\midrule
+New York & 924 & 1,491,245 & 20,061,247 & 1,614 \\
+Los Angeles & 449 & 840,820 & 15,791,145 & 1,873 \\
+San Francisco & 278 & 836,298 & 7,314,003 & 3,008 \\
+Chicago & 339 & 499,378 & 8,775,140 & 1,473 \\
+Dallas & 299 & 375,226 & 7,887,553 & 1,255 \\
+Houston & 261 & 328,457 & 7,259,236 & 1,258 \\
+Miami & 166 & 209,483 & 5,499,399 & 1,262 \\
+\midrule
+\textbf{National} & \textbf{2,716} & \textbf{4,580,907} & \textbf{72,587,723} & \textbf{1,687} \\
+\bottomrule
+\end{tabular}
+\label{tab:hh200k_all}
+\end{table}
+
+\subsection*{B.4 National Summary Statistics}
+
+\begin{table}[H]
+\centering
+\caption{National Summary - Top 10\% vs All Zip Codes}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric} & \textbf{Top 10\%} & \textbf{All Zips} \\
+\midrule
+Total Zip Codes & 272 & 2,716 \\
+Total HH \$200k+ & 1,040,340 & 4,580,907 \\
+Total Population & 6,741,602 & 72,587,723 \\
+\% of HH \$200k+ & 22.7\% & 100\% \\
+\% of Population & 9.3\% & 100\% \\
+HH/Zip Average & 3,825 & 1,687 \\
+\midrule
+\multicolumn{3}{l}{\textit{Key Insight: Top 10\% of zip codes contain 22.7\% of all high-income households}} \\
+\bottomrule
+\end{tabular}
+\label{tab:national_summary}
+\end{table}
+
+\subsection*{B.5 Correlation Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Correlation Between Variables and Score}
+\begin{tabular}{lc}
+\toprule
+\textbf{Variable Pair} & \textbf{Correlation} \\
+\midrule
+Total HH \$200k+ vs Score Mean & \textbf{0.962} \\
+\% HH \$200k+ vs Score Mean & 0.600 \\
+\bottomrule
+\end{tabular}
+\label{tab:correlation}
+\end{table}
+
+The very high correlation (0.962) between total high-income households and mean score validates that our methodology effectively captures market potential.
+
+\end{document}
+

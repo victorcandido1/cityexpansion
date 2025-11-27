@@ -122,6 +122,16 @@ CITY_COLORS = {
     'miami': '#e377c2'
 }
 
+# Airport and helipad visualization styles
+HELIPAD_CATEGORIES = {
+    'private': {'color': 'orange', 'icon': 'helicopter', 'label': 'Private Helipads'},
+    'military': {'color': 'darkgreen', 'icon': 'fighter-jet', 'label': 'Military Helipads'},
+    'hospital': {'color': 'lightred', 'icon': 'medkit', 'label': 'Hospital Helipads'},
+}
+
+OTHER_AIRPORT_STYLE = {'color': 'cadetblue', 'icon': 'plane'}
+CENTRAL_AIRPORT_STYLE = {'color': 'black', 'icon': 'plane'}
+
 # =============================================================================
 # UTILITY FUNCTIONS
 # =============================================================================
@@ -144,6 +154,147 @@ def normalize_global(s, global_min, global_max):
     if global_max == global_min:
         return pd.Series(0.5, index=s.index)
     return (s - global_min) / (global_max - global_min)
+
+
+def is_helipad(facility_type):
+    """Return True when facility type describes a helipad/heliport."""
+    if pd.isna(facility_type):
+        return False
+    return 'heli' in str(facility_type).lower()
+
+
+def categorize_helipad(row):
+    """Classify helipad rows into private, military, or hospital buckets."""
+    name = str(row.get('name', '') or '').lower()
+    use = str(row.get('use', '') or '').lower()
+    ownership = str(row.get('ownership', '') or '').lower()
+    
+    military_keywords = ['mil', 'air force', 'naval', 'army']
+    hospital_keywords = ['hosp', 'medical', 'medic', 'clinic']
+    
+    if any(k in use for k in ['mil', 'defense']) or any(k in ownership for k in ['mil', 'government']) \
+            or any(k in name for k in military_keywords):
+        return 'military'
+    if any(k in use for k in ['med']) or any(k in name for k in hospital_keywords):
+        return 'hospital'
+    return 'private'
+
+
+def format_airport_popup(row):
+    """Create a compact HTML popup for airports and helipads."""
+    name = str(row.get('name', 'Unknown'))
+    code = str(row.get('code', '') or 'N/A')
+    facility = str(row.get('facility_type', 'N/A'))
+    ownership = str(row.get('ownership', 'N/A'))
+    use = str(row.get('use', 'N/A'))
+    city = str(row.get('city', ''))
+    
+    details = [
+        f"<b>{name}</b>",
+        f"Code: {code}",
+        f"Type: {facility}",
+        f"Ownership: {ownership}",
+        f"Use: {use}",
+    ]
+    
+    if city:
+        details.append(f"City: {city}")
+    
+    return "<br>".join(details)
+
+
+def airports_within_radius(df_airports, center_lat, center_lon, radius_km, exclude_codes=None):
+    """Return airport rows within radius_km of the provided coordinates."""
+    if df_airports.empty:
+        return df_airports
+    
+    df = df_airports.copy()
+    df['code'] = df['code'].fillna('').astype(str)
+    
+    if exclude_codes:
+        df = df[~df['code'].isin(exclude_codes)]
+    
+    df['distance_km'] = df.apply(
+        lambda r: haversine_distance(r['lat'], r['lon'], center_lat, center_lon),
+        axis=1
+    )
+    df = df[df['distance_km'] <= radius_km].copy()
+    df = df.drop(columns=['distance_km'])
+    return df
+
+
+def collect_scope_airports(df_airports, exclude_codes=None):
+    """Gather airports that fall within any configured city's radius."""
+    if df_airports.empty:
+        return df_airports
+    
+    scoped_frames = []
+    for config in CITIES.values():
+        subset = airports_within_radius(
+            df_airports, config['center_lat'], config['center_lon'],
+            config['radius_km'], exclude_codes=exclude_codes
+        )
+        if not subset.empty:
+            scoped_frames.append(subset)
+    
+    if not scoped_frames:
+        return pd.DataFrame(columns=df_airports.columns)
+    
+    df_combined = pd.concat(scoped_frames, ignore_index=True)
+    return df_combined.drop_duplicates(subset=['code', 'lat', 'lon', 'name'])
+
+
+def split_airports(df):
+    """Split airports dataframe into helipad groups (dict) and other airports dataframe."""
+    if df.empty:
+        return {}, pd.DataFrame(columns=df.columns)
+    
+    mask = df['facility_type'].str.contains('heli', case=False, na=False)
+    helipads = df[mask].copy()
+    other_airports = df[~mask].copy()
+    
+    helipad_groups = {}
+    if not helipads.empty:
+        helipads = helipads.copy()
+        helipads['helipad_category'] = helipads.apply(categorize_helipad, axis=1)
+        for category in HELIPAD_CATEGORIES.keys():
+            subset = helipads[helipads['helipad_category'] == category].copy()
+            if not subset.empty:
+                helipad_groups[category] = subset.drop(columns=['helipad_category'])
+    
+    return helipad_groups, other_airports
+
+
+def add_airport_layers(map_obj, helipad_groups, other_airports, layer_prefix=''):
+    """Add helipad layers and other airport markers to a folium map."""
+    for category, subset in helipad_groups.items():
+        metadata = HELIPAD_CATEGORIES.get(category)
+        if not metadata:
+            continue
+        layer_name = f"{layer_prefix}{metadata['label']}".strip()
+        group = folium.FeatureGroup(name=layer_name, show=False)
+        for _, row in subset.iterrows():
+            folium.Marker(
+                [row['lat'], row['lon']],
+                popup=format_airport_popup(row),
+                tooltip=row.get('code') or row.get('name'),
+                icon=folium.Icon(color=metadata['color'], icon=metadata['icon'], prefix='fa')
+            ).add_to(group)
+        group.add_to(map_obj)
+    
+    if not other_airports.empty:
+        layer_name = f"{layer_prefix}Other Airports".strip()
+        group = folium.FeatureGroup(name=layer_name if layer_name else "Other Airports", show=False)
+        cluster = MarkerCluster(name=f"{layer_name} Cluster" if layer_name else "Other Airports Cluster")
+        cluster.add_to(group)
+        for _, row in other_airports.iterrows():
+            folium.Marker(
+                [row['lat'], row['lon']],
+                popup=format_airport_popup(row),
+                tooltip=row.get('code') or row.get('name'),
+                icon=folium.Icon(color=OTHER_AIRPORT_STYLE['color'], icon=OTHER_AIRPORT_STYLE['icon'], prefix='fa')
+            ).add_to(cluster)
+        group.add_to(map_obj)
 
 # =============================================================================
 # LOAD DATA
@@ -185,6 +336,13 @@ def load_all_data():
         df_airports = pd.read_excel(AIRPORTS_FILE)
         df_airports = df_airports[['Name', 'Facility Type', 'Ownership', 'Use', 'ARP Latitude DD', 'ARP Longitude DD', 'City', 'Loc Id']].dropna(subset=['ARP Latitude DD', 'ARP Longitude DD'])
         df_airports.columns = ['name', 'facility_type', 'ownership', 'use', 'lat', 'lon', 'city', 'code']
+        df_airports['lat'] = pd.to_numeric(df_airports['lat'], errors='coerce')
+        df_airports['lon'] = pd.to_numeric(df_airports['lon'], errors='coerce')
+        df_airports = df_airports.dropna(subset=['lat', 'lon'])
+        df_airports['code'] = df_airports['code'].astype(str).str.upper().str.strip()
+        df_airports['facility_type'] = df_airports['facility_type'].astype(str).str.title()
+        df_airports['ownership'] = df_airports['ownership'].astype(str).str.title()
+        df_airports['use'] = df_airports['use'].astype(str).str.title()
         print(f"  Airports: {len(df_airports)} facilities")
     except:
         df_airports = pd.DataFrame()
@@ -409,14 +567,22 @@ def create_national_map(df_top10, df_airports, threshold_90):
     
     colormap.add_to(m)
     
-    # Add main airports
+    # Add main airports in unique color
     for city_key, config in CITIES.items():
         folium.Marker(
             [config['airport_lat'], config['airport_lon']],
             popup=f"<b>{config['airport_code']}</b><br>{config['name']}",
-            icon=folium.Icon(color='red', icon='plane', prefix='fa'),
-            tooltip=config['airport_code']
+            icon=folium.Icon(color=CENTRAL_AIRPORT_STYLE['color'], icon=CENTRAL_AIRPORT_STYLE['icon'], prefix='fa'),
+            tooltip=f"{config['name']} ({config['airport_code']})"
         ).add_to(m)
+    
+    # Add helipads and other nearby airports
+    if df_airports is not None and not df_airports.empty:
+        central_codes = [config['airport_code'] for config in CITIES.values()]
+        scoped_airports = collect_scope_airports(df_airports, exclude_codes=central_codes)
+        if not scoped_airports.empty:
+            helipad_groups, other_airports = split_airports(scoped_airports)
+            add_airport_layers(m, helipad_groups, other_airports)
     
     # Info panel
     city_counts = df_top10.groupby('city_name').size().sort_values(ascending=False)
@@ -442,13 +608,15 @@ def create_national_map(df_top10, df_airports, threshold_90):
     """
     m.get_root().html.add_child(folium.Element(info_html))
     
+    folium.LayerControl(collapsed=False).add_to(m)
+    
     m.save('map_top10_national.html')
     print("  [OK] map_top10_national.html")
 
 # =============================================================================
 # CREATE CITY-SPECIFIC MAPS
 # =============================================================================
-def create_city_maps(df_top10, df_all):
+def create_city_maps(df_top10, df_all, df_airports):
     print("\n" + "="*70)
     print("CREATING CITY-SPECIFIC MAPS")
     print("="*70)
@@ -493,12 +661,23 @@ def create_city_maps(df_top10, df_all):
         
         colormap.add_to(m)
         
-        # Airport marker
+        # Central airport marker with distinct styling
         folium.Marker(
             [config['airport_lat'], config['airport_lon']],
             popup=f"<b>{config['airport_code']}</b>",
-            icon=folium.Icon(color='red', icon='plane', prefix='fa')
+            tooltip=f"{city_name} ({config['airport_code']})",
+            icon=folium.Icon(color=CENTRAL_AIRPORT_STYLE['color'], icon=CENTRAL_AIRPORT_STYLE['icon'], prefix='fa')
         ).add_to(m)
+        
+        # Nearby helipads and airports
+        if df_airports is not None and not df_airports.empty:
+            city_airports = airports_within_radius(
+                df_airports, config['center_lat'], config['center_lon'], config['radius_km'],
+                exclude_codes=[config['airport_code']]
+            )
+            if not city_airports.empty:
+                helipad_groups, other_airports = split_airports(city_airports)
+                add_airport_layers(m, helipad_groups, other_airports, layer_prefix=f"{city_name} - ")
         
         # Info
         info_html = f"""
@@ -513,6 +692,7 @@ def create_city_maps(df_top10, df_all):
         </div>
         """
         m.get_root().html.add_child(folium.Element(info_html))
+        folium.LayerControl(collapsed=False).add_to(m)
         
         m.save(f'map_top10_{city_key}.html')
         print(f"  [OK] map_top10_{city_key}.html ({len(df_city_top)} zips)")
@@ -1424,7 +1604,7 @@ if __name__ == '__main__':
     
     # Create maps
     create_national_map(df_top10, df_airports, threshold_90)
-    create_city_maps(df_top10, df_all)
+    create_city_maps(df_top10, df_all, df_airports)
     
     # Create histograms
     create_histograms(df_top10, df_all, threshold_90)

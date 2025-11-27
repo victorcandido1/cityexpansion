@@ -84,6 +84,19 @@
     
             <div class="folium-map" id="map_ee921392e080440bb653bbc10fbf42c5" ></div>
         
+
+    <div style="position: fixed; bottom: 10px; left: 10px; width: 200px; background-color: white; z-index: 9998; 
+                border: 2px solid #333; padding: 10px; font-family: Arial; font-size: 11px; border-radius: 5px; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);">
+        <h4 style="margin: 0 0 8px 0; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Map Legend</h4>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 16px; height: 16px; background: linear-gradient(135deg, #ffd700, #ffaa00); border-radius: 50%; border: 2px solid white; text-align: center; line-height: 12px; font-size: 10px; color: #333;">★</span> Central Airport</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #e41a1c; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 9px;">H</span> Hospital Helipad</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #4daf4a; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 9px;">M</span> Military Helipad</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #377eb8; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 9px;">P</span> Private Helipad</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 12px; height: 12px; background: #984ea3; border-radius: 50%; color: white; text-align: center; line-height: 12px; font-size: 8px;">✈</span> Small Airport</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #ff7f00; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 10px;">✈</span> Medium Airport</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 16px; height: 16px; background: #a65628; border-radius: 50%; color: white; text-align: center; line-height: 16px; font-size: 11px;">✈</span> Large Airport</div>
+    </div>
+    
 </body>
 <script>
     
@@ -344,5 +357,1883 @@
     
                 marker_77795895081d467401beab124b842857.setIcon(icon_d2b0883c639dd84e888e39c0e1ddecd8);
             
+
+    // ============================================
+    // HELIPADS AND AIRPORTS LAYER
+    // ============================================
+    
+    // Create layer groups for toggling
+    var hospitalHelipads = L.layerGroup();
+    var militaryHelipads = L.layerGroup();
+    var privateHelipads = L.layerGroup();
+    var smallAirports = L.layerGroup();
+    var mediumAirports = L.layerGroup();
+    var largeAirports = L.layerGroup();
+    
+    // Custom icon function
+    function createCustomIcon(color, icon, size) {
+        return L.divIcon({
+            className: 'custom-marker',
+            html: '<div style="background-color: ' + color + '; width: ' + size + 'px; height: ' + size + 'px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: ' + (size*0.5) + 'px;">' + icon + '</div>',
+            iconSize: [size, size],
+            iconAnchor: [size/2, size/2]
+        });
+    }
+    
+    // Central airport marker (distinctive gold star)
+    var centralIcon = L.divIcon({
+        className: 'central-airport-marker',
+        html: '<div style="background: linear-gradient(135deg, #ffd700, #ffaa00); width: 35px; height: 35px; border-radius: 50%; border: 3px solid white; box-shadow: 0 3px 8px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; color: #333; font-weight: bold; font-size: 18px;">★</div>',
+        iconSize: [35, 35],
+        iconAnchor: [17.5, 17.5]
+    });
+    
+    L.marker([32.8998, -97.0403], {icon: centralIcon})
+        .bindPopup('<b>DFW</b><br>Central Airport')
+        .bindTooltip('DFW', {permanent: false, direction: 'top'})
+        .addTo(map_ee921392e080440bb653bbc10fbf42c5);
+
+
+    L.marker([32.39540100097656, -96.86419677734376], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.811537, -96.838976], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Parkland Hospital Nr 2 Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.567223, -97.095596], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Methodist Mansfield Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.884444, -96.464444], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Presbyterian Hospital Of Rockwall Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.834352, -96.96187], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Scott & White Medical Center Irving Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.78, -96.568056], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Regional Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.826401, -97.212797], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Medical Center North Hills Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.77939987182617, -96.6010971069336], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>The Medical Center of Mesquite Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.220623, -96.912943], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Scott & White Aubrey Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.0434989929, -96.83719635010002], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Presbyterian Hospital Plano Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.880451, -96.761044], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Presbyterian Hospital Dallas Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.077694, -96.801111], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Childrens Medical Center Plano Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.221358, -96.869695], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Cook Children\'s North Campus Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.912967, -96.952469], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Health Center At Irving Coppell Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.02866, -96.887026], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Carrollton Regional Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.65686, -97.421715], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Harris Methodist Southwest Helistop</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.637178, -96.624248], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Wilson N Jones Regional Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.73210144042969, -97.04889678955078], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Dallas/Fort Worth Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.587619, -97.318477], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Huguley Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.220344, -96.683478], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Scott & White Medical Center - McKinney Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.934123, -97.095366], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor University Medical Center Grapevine Helipad</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.306061, -96.808992], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Methodist Celina Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.469717, -96.980824], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Methodist Midlothian Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.33489990234375, -96.11329650878906], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Medical Emergency Gbc Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.71, -96.2784], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Terrell Community Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.801013, -96.815795], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Scottish Rite Hospital For Children Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.73680114746094, -97.33809661865234], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Harris Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.80979919433594, -96.8395004272461], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Parkland Health & Hospital System Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.69219970703125, -97.11109924316406], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Medical Center of Arlington Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.911864, -96.775337], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Medical City Dallas Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.8390007019043, -97.14749908447266], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Northeast Community Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.1780014038, -97.0925979614], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Denton Regional Medical Ctr - Flow Campus Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.833499908447266, -97.12529754638672], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>H E B Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.218495, -97.167045], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Presbyterian Hospital Denton Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.180555, -96.838333], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Resources Frisco Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.735947, -97.346179], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Plaza Medical Center Helipad</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.89611, -97.31321], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Parkway Surgical Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.93013, -97.30894], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Harris Methodist Hospital Alliance Helipad</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.083052, -96.503059], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Navarro Regional Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.8131, -96.83493], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Parkland Hospital #1 Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.58645, -97.31601], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Huguley Hospital Fort Worth South Helipad</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.73399, -97.33897], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Harris Methodist Hospital Helipad</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.82037, -96.85028], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>UT Southwestern Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.87996, -97.53212], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Harris Methodist Hospital Azle Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.0134, -97.0985], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Hill Regional Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.04618, -97.06657], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Presbyterian Hospital Flower Mound Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.11301, -96.77152], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Scott & White Centennial Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.33297, -97.43782], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Harris Methodist Hospital Cleburne Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.979303, -96.282033], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Hunt Regional Medical Center Royse City Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.917273, -96.508468], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Scott & White Medical Center - Lake Pointe Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.73109817504883, -97.3467025756836], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor All Saints Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.902801513671875, -96.95670318603516], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Las Colinas Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.738138, -97.341534], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Cook Children\'s Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.734742, -97.34421], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Plaza Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.117067, -96.67232], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Texas Health Presbyterian Hospital Allen Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.122295, -96.125103], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Hunt Regional Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.216458, -97.593487], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Wise Regional Health System Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.788331, -96.7801], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor University Medical Center Dallas Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.7605018616, -96.8246994019], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Methodist Dallas Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([33.014233, -96.789967], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Baylor Regional Medical Center At Plano Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.645999908447266, -96.89420318603516], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Charlton Methodist Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([32.734058, -96.97246], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>Redmond Taylor Army Heliport</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([32.58679962158203, -97.18329620361328], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>Southwest Custom Aircraft Heliport</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([32.847599029541016, -97.1894989013672], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Tcjc-Northeast Campus Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.69419860839844, -97.11579895019533], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Thirty Thirty Matlock Office Center Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.20998, -96.46039], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Pecks Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.542198181152344, -97.3917007446289], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Allen Ponderosa Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.80009841918945, -97.16699981689452], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Bell Helicopter Hurst Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.76259994506836, -97.05860137939452], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Heliport-Facility 5a Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.711700439453125, -97.0271987915039], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Aerospatiale Helicopter Corp Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.023382, -97.120589], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Shiloh Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.09170150756836, -96.68609619140624], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Eds Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.529866, -96.731122], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Ferris Red Oak Municipal Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.98680114746094, -96.69750213623048], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Owens Country Sausage Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.80099868774414, -97.17949676513672], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Heli-Dyne Systems Inc Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.068501, -96.801399], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Legacy Hangar Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.7275, -97.326111], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>John Peter Smith Health Network Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.271024, -97.617229], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>American Bio Source Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.984444, -97.171667], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Solana North Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.0181999206543, -96.50689697265624], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Walden Ranch Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.78120040893555, -97.81639862060548], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Jamak Fabrication Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.46149826049805, -97.00869750976562], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Cedar Circle Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.631026, -97.79053], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Buckmaster Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.049167, -97.2935], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Bell Training Facility Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.124968, -96.52221], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Aero Crafter Inc Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.7717, -96.8021], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Dallas CBD Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.0723, -96.808899], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Campus at Legacy Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.64459991455078, -97.19139862060548], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Coker Hill Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.229938, -95.895913], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Hunt Regional Community Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.36109924316406, -95.87560272216795], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Sky Ranch Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.79899978637695, -97.15059661865234], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Bell Helicopters Auxiliary Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.073688, -96.814195], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Microfocus Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.022833, -96.766564], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Medical City Plano Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.863061, -97.397822], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Cowden Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.79180145263672, -96.5635986328125], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Big Town Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.9557991027832, -96.91310119628906], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Opela Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.649361, -96.61017], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Department of Public Safety Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.866798400878906, -96.54049682617188], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Faulkner Point Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.726978302, -97.3265914917], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>John Peter Smith EMS Building Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.098056, -97.146944], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Barbaro North Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.8375015259, -96.9708023071], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Mc David Honda Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.21780014038086, -96.9832992553711], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Star Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.699019, -97.512352], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Helibarn Landing</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.747722, -97.786487], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Medical City Weatherford Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.663700103759766, -97.2863998413086], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Tcjc-South Campus Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.78179931640625, -96.79810333251952], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Placid Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.643699645996094, -96.87750244140624], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Charlton-Careflite Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.007287, -96.506438], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Ladue Ranch Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.84870147705078, -96.87889862060548], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Dallas Rehabilitation Institute Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.907901763916016, -96.8906021118164], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Toyota of Dallas Inc Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.8876, -96.683601], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Garland/Dfw Heloplex Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.77564, -96.796725], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Dallas City Hall Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.12739944458008, -97.15390014648438], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Hawk Nest Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.81679916381836, -96.58360290527344], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Lupton Farms Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.70009994506836, -97.05030059814452], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Premier Aviation Inc Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.71120071411133, -96.55750274658205], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Creech Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.023417, -96.536887], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Putman Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.8362007141, -97.0], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Mc David Pontiac Company Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.85919952392578, -97.2300033569336], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Nrh Fire Department Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.2140007019043, -96.63269805908205], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Lmc Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.99570083618164, -96.9292984008789], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Hig Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.9385986328125, -96.36750030517578], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>5-State Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.77180099487305, -97.73999786376952], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Staggs Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.76139831542969, -97.24420166015624], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Ktvt Channel 11 Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.87820053100586, -96.65859985351562], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Superturf Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.708499908447266, -96.560302734375], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Kimi Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.332028, -96.115811], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>UT Health East Texas Cedar Creek Lake Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.07809829711914, -97.14080047607422], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Carrington Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.7510986328125, -97.08509826660156], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>The Ballpark in Arlington Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.68330001831055, -96.85810089111328], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Police H Port-Redbird Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.77370071411133, -96.79830169677734], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Southland Center Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.073299407958984, -96.14749908447266], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Eds Administration Nr 2 Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.91429901123047, -96.752197265625], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>T I Company Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.023101806640625, -97.28829956054688], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Beechwood Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.749000549316406, -97.34500122070312], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Water Department Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.690669, -96.9153], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Barsons Utilities Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.631661, -96.855228], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Desoto Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.745222, -97.661694], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Texas Health Willow Park Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.919634, -97.309771], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>HDC1 Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.975133, -96.726069], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Richardson Regional Heliport - Campbell Road</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.797005, -97.146067], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Bell South Airfield Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.02585, -97.45931], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Rolling V Ranch Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.88233, -96.81171], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Crespi Helistop</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.536037, -97.100156], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Texas Health Mansfield Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.900331, -97.312834], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Medical City Alliance Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.913082, -96.773579], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Medical City Dallas Rooftop Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.748531, -97.117376], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Texas Health Resources Arlington Memorial Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.497633, -97.368763], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Texas Health Resources Burleson Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.745287, -97.094212], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Dallas Cowboys Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.16096, -96.63638], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Medical City McKinney Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.45011, -96.83818], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Air Evac 74 Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.02435, -97.09464], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Air Evac 51 Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.54089, -96.60779], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Air Evac 65 Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.03943, -97.28192], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Texas Motor Speedway Infield Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.04288, -97.27867], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Texas Motor Speedway Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.089336, -96.126506], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Quality Care ER Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.13356, -96.93356], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Hidden Cove Private Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.152081, -96.838476], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Med City Frisco Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.912225, -96.767511], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Medical City Dallas East Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.083836, -97.262356], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Hardeman Ranch Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.11614, -95.906205], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Volo Ranch Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.209942, -96.814761], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Baylor Scott & White Frisco Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.996194, -96.665619], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Richardson Regional Heliport - Bush Highway</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.044145, -97.005358], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Medical City Lewisville Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([33.0890007019043, -96.59210205078124], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>AAF Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.587237, -95.873705], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Mother Frances-Canton Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.757801, -97.0811], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Sheraton Arlington Hotel Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.976389, -97.308611], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Hillwood Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([32.607601165771484, -97.24199676513672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>00TS</b><br>Alpine Range Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.737598, -96.428001], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>01TE</b><br>Smith Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.12929916381836, -97.3585968017578], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>05TS</b><br>Dew Drop Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.128974, -97.404582], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>05TX</b><br>Circle A Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.445914, -96.57079], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>06XA</b><br>J & W Windy Hill Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.322933, -97.045019], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>06XS</b><br>Campbell Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.85789, -97.744303], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>08TX</b><br>Cross Wind Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.280768, -97.496703], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>09T</b><br>Lazy G Bar Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.49789810180664, -96.27050018310548], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0TA4</b><br>Erco Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.098732, -97.272517], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0TS1</b><br>Dooley Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.41960144042969, -97.71279907226562], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0TX0</b><br>Nassau Bay Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.353325, -97.676225], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0TX1</b><br>Pecan Plantation Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.250099182128906, -96.1168975830078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0TX9</b><br>Card Aerodrome<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.30009841918945, -97.20449829101562], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>11TE</b><br>Flying M Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.667813, -96.691971], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>11TX</b><br>Butler Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.593768, -97.100816], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>12TT</b><br>D An P Farm Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.657888, -96.788285], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>14XA</b><br>Frog Pond Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.116379, -96.553817], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>15TT</b><br>Fordlane Flyers Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.0807, -97.358902], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>16X</b><br>Propwash Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.95249938964844, -96.22810363769533], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>18TX</b><br>Flying \'T\' Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.82229995727539, -96.41690063476562], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>19TA</b><br>Lagrone Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.29719924926758, -97.08689880371094], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>19XS</b><br>Draggintail Acres Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.81399917602539, -96.35220336914062], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>1F7</b><br>Airpark East Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.61600112915039, -95.86830139160156], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>1TA7</b><br>Thompson Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.548876, -96.55777], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>1TE8</b><br>Kahuna Bay Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.368384, -96.754639], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9S1</b><br>Four Winds Airport / Cavanaugh Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.473681, -97.122397], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>X16</b><br>Tailwheel Acres Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.23249816894531, -96.39749908447266], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>1XA8</b><br>Hackberry Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.559167, -96.409444], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>20TA</b><br>Mag Drop Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.19599914550781, -97.08920288085938], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>20TE</b><br>Reece Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.83539962768555, -96.37799835205078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>20XS</b><br>Klutts Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.487301, -96.455803], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>23TA</b><br>Rowland R Airfield<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.4865, -96.846397], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>25XS</b><br>Moonbow Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([31.995861, -97.002169], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>28TT</b><br>Left Wing Low Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.645999908447266, -96.32530212402344], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>28XS</b><br>Flying G Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.829065, -97.53489], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>2TE2</b><br>Flying Oaks Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.154709, -97.138817], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>2TS0</b><br>Myska Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.512602, -96.926695], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T56</b><br>Eagle\'s Nest Estates Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.093472, -97.396338], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>2TX7</b><br>JW Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.305444, -97.378915], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>2TX8</b><br>Eagle\'s Landing Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.132099, -97.014198], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>30F</b><br>Lakeview Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.190399169921875, -96.18910217285156], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>31TS</b><br>Flyers Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.18370056152344, -96.27030181884766], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>31XS</b><br>Fly-N-Ski Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.167099, -96.487198], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>34TA</b><br>JSI Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.23210144042969, -97.00859832763672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>34TE</b><br>Bee Creek Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.9907, -96.040002], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>37TS</b><br>J Linn Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.167819, -95.980372], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>38TT</b><br>Olympus Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.360227, -97.307078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>39TT</b><br>Sugar Creek Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.133499, -97.2967], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3T6</b><br>Clark Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.074013, -96.432], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3TE3</b><br>Lazy Dog Ranch Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.0806999206543, -97.3488998413086], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3TX2</b><br>Flying S Farm Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.119598388671875, -97.3197021484375], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3TX3</b><br>Sitton Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.233481, -97.380849], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3TX6</b><br>Lowell Smith Jr Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.14080047607422, -97.37110137939452], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3TX7</b><br>Flying P Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.5275993347168, -97.28079986572266], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3TX9</b><br>Rafter J Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.313889, -97.231111], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3XA0</b><br>Drennan Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.47395, -97.169267], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3XA1</b><br>Hardy Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.514162, -97.594803], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3XA8</b><br>Chicken Strip<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.37839889526367, -96.44830322265624], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>41TS</b><br>Flying T Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.321608, -96.065986], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>42TX</b><br>Magee Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.191797, -97.324444], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>45TE</b><br>Deussen Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.25600051879883, -96.8852996826172], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>47TA</b><br>Pleasure Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.451793, -96.377377], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>48TX</b><br>Tri-County Aerodrome<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.302395, -97.113181], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4TA1</b><br>Warschun Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.966691, -97.232695], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4TX2</b><br>Stage Coach Hills Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.627899169921875, -97.19200134277344], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4TX4</b><br>Birk Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.22990036010742, -96.25969696044922], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4TX5</b><br>Hancock Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.24869918823242, -97.2238998413086], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4TX8</b><br>Addington Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.1338996887207, -96.52059936523438], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4XS1</b><br>Coyote Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.1696, -97.731664], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4XS2</b><br>Teate Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.472423, -96.789894], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>51TE</b><br>Barstool Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.4640007019043, -96.35030364990234], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>52TA</b><br>Red Wing Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.29970169067383, -96.87329864501952], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>54TA</b><br>George P Shanks Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.48931, -97.20168], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>54XA</b><br>Flaherty Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.487442, -97.490208], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>59TX</b><br>Benjamin Franklin Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.609901428222656, -96.5269012451172], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>5TA9</b><br>Seagoville Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([31.974199295043945, -96.67829895019533], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>5TS3</b><br>Knapp Pecan Orchard Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.1445999146, -97.6016998291], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>5TS4</b><br>Mc Entire Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.17350006103516, -97.05139923095705], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>5TX0</b><br>Hidden Valley Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.422298431396484, -96.21690368652344], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>5TX2</b><br>Grove Hill Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.338784, -96.997046], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>5XA9</b><br>Venable Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.496700286865234, -96.26470184326172], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>5XS0</b><br>Tnt Ultralightport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.98680114746094, -97.61969757080078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>61TE</b><br>Kezer Air Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.568167, -96.397167], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>65TE</b><br>Windwood Farm Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.223201751708984, -97.28170013427734], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>65XS</b><br>Birdnest Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.365267, -97.644989], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>66TE</b><br>The Landings Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.39649963378906, -96.48860168457033], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>66XS</b><br>Baylie Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.348893, -97.44461], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>67TT</b><br>Fleck Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.874485, -96.285015], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>68TS</b><br>Bishop Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.37220001220703, -96.36219787597656], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6TA2</b><br>Rockys Place Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.72140121459961, -96.7238998413086], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6TA3</b><br>Culp Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.82849884033203, -97.77950286865234], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6TA7</b><br>Flying K Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.0826, -96.356697], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6TX6</b><br>JTJ Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.537601470947266, -97.13079833984376], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6TX7</b><br>Flying L Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.555999755859375, -97.2063980102539], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6TX8</b><br>Hess Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.34600067138672, -97.19920349121094], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6XS2</b><br>Luscombe Acres Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.13850021362305, -96.385498046875], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6XS3</b><br>Mullins Landing Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.0452995300293, -97.67479705810548], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6XS7</b><br>Eugene\'s Dream Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.338996, -97.102956], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6X8</b><br>Vultures Row Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.92658, -97.55957], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>73TE</b><br>Moore Private Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.35515, -96.145665], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>74XA</b><br>Gun Barrel City Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.41640090942383, -97.09190368652344], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>75TS</b><br>Venus Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.268952, -97.451849], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>76T</b><br>Bishop Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.02040100097656, -97.3311004638672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>78TE</b><br>Rocking A Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.31051, -96.73808], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>79TS</b><br>Tallows Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.59339904785156, -97.21929931640624], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>7T0</b><br>Freedom Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.094436, -97.427305], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>70T</b><br>Fairview Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.183201, -97.2545], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>74T</b><br>Hicks Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.966800689697266, -97.27529907226562], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>7TX4</b><br>Hillcrest Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.148726, -97.373993], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>7XA2</b><br>Sagebrush Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.487519, -95.954513], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>80XA</b><br>Knight Trow Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.643044, -97.003579], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>80XS</b><br>Three Acres Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([31.900299072265625, -96.60030364990234], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>83TA</b><br>Rainbow Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.351246, -97.001188], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>88TT</b><br>Shady Lane Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.337444, -96.480222], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>88XA</b><br>Tejas Stone Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.16320037841797, -96.32219696044922], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>8TA5</b><br>Short Stop Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.569599151611, -97.75309753418], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>8TA7</b><br>Stark Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.54180145263672, -97.24199676513672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>8TS1</b><br>Retta Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.533199310302734, -96.32250213623048], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>8TS6</b><br>Moore Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.317056, -96.98], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>8XA6</b><br>Blackjack Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.195701599121094, -96.4385986328125], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>90TE</b><br>The Homestead Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.44599914550781, -95.9188995361328], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>91TA</b><br>Rhines Roost Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.432833, -96.479467], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>97XS</b><br>Tilghman Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.60580062866211, -96.41560363769533], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>99TE</b><br>Pritchard Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.392338, -96.404329], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9TE0</b><br>Twin Acres Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.37889862060547, -97.17829895019533], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9TS6</b><br>Goodlett Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.355752, -97.039822], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9XA4</b><br>Chimera Aerodrome<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.6542626352, -96.77635967730002], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9XS2</b><br>Beaver Creek Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.94710159301758, -95.95860290527344], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9XS7</b><br>Reeder Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.3074, -97.3472], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>E58</b><br>Bird Dog Airfield<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.977298736572266, -97.4884033203125], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4T2</b><br>Kenneth Copeland Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.581799, -97.590797], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>50F</b><br>Bourland Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.051575, -97.232051], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>52F</b><br>Aero Valley Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.681499, -95.9841], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>76F</b><br>Van Zandt County Regional Airport<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([33.036201, -96.243103], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>7F3</b><br>Caddo Mills Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.588401, -95.863116], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>7F5</b><br>Canton Hackney Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.628501892089844, -97.35359954833984], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9F9</b><br>Sycamore Strip<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.9686012268, -96.8364028931], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>ADS</b><br>Addison Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.99044, -97.31947], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>AFW</b><br>Perot Field/Fort Worth Alliance Airport<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([32.353802, -97.433701], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CPT</b><br>Cleburne Regional Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.0280990601, -96.4005966187], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CRS</b><br>C David Campbell Field Corsicana Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.847099, -96.851799], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>DAL</b><br>Dallas Love Field<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([33.201769, -97.197983], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>DTO</b><br>Denton Enterprise Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.3297, -96.663902], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>F41</b><br>Ennis Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.930599, -96.435501], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>F46</b><br>Rockwall Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.023499, -96.836899], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>F69</b><br>Air Park Dallas Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.819801, -97.362396], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>FTW</b><br>Fort Worth Meacham International Airport<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([32.565201, -97.308098], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>FWS</b><br>Fort Worth Spinks Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.66389846801758, -97.09429931640624], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>GKY</b><br>Arlington Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.698799, -97.046898], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>GPM</b><br>Grand Prairie Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.0677986145, -96.0652999878], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>GVT</b><br>Majors Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.747002, -96.530403], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>HQZ</b><br>Mesquite Metro Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.0835, -97.097198], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>INJ</b><br>Hillsboro Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.4587, -96.912399], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>JWY</b><br>Mid-Way Regional Airport<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([32.577564, -96.717494], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>LNC</b><br>Lancaster Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.254601, -97.580597], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>LUD</b><br>Decatur Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.769199, -97.441498], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>NFW</b><br>NAS Fort Worth JRB / Carswell Field<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([32.6809005737, -96.8682022095], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>RBD</b><br>Dallas Executive Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.624199, -96.586098], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>SWI</b><br>Sherman Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.2085, -96.7422], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T31</b><br>Aero Country Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.535057, -96.649551], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T47</b><br>Finney Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.930535, -97.412328], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T67</b><br>Hicks Air Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.177898, -96.5905], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TKI</b><br>McKinney National Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.709202, -96.267403], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TRL</b><br>Terrell Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.7463, -97.682404], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>WEA</b><br>Parker County Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.48238, -96.68597], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T13</b><br>Dallas South Port Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.952202, -96.095802], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T14</b><br>Taylor Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.632267, -96.9408], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T29</b><br>Flying H Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.572616, -96.905079], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T32</b><br>Sudden Stop Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.857101, -96.308296], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>33XA</b><br>Poetry Landing Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.868099, -96.219101], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T48</b><br>Poetry Flying Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.3317985534668, -97.23030090332033], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T58</b><br>Ironhead Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.1493, -97.496101], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T76</b><br>Rhome Meadows Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.3773, -96.728897], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T80</b><br>Bishop\'s Landing Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.34220123291016, -97.2699966430664], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T87</b><br>Flying C Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.341800689697266, -97.25029754638672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA01</b><br>Phillips Farm Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.1029014587, -97.4642028809], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA02</b><br>Howard Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.03770065307617, -96.53170013427734], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA05</b><br>Anxiety Aerodrome<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.149600982666016, -96.2739028930664], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA08</b><br>Flying M Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.382499, -97.011852], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA11</b><br>Tsa Gliderport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.70709991455078, -96.47940063476562], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA18</b><br>Sunset Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.674598693847656, -97.78359985351562], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA19</b><br>Post Oak Airfield<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.2963981628418, -97.05680084228516], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA26</b><br>Coyote Crossing Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.562599182128906, -96.4011001586914], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA46</b><br>Baum Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.30139923095703, -97.24500274658205], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA47</b><br>Richards Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.60599899291992, -95.93499755859376], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA86</b><br>Dennis\'s Flying Farm Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.105599, -97.545258], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA87</b><br>Carter-Norman Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.631166, -96.733812], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TA93</b><br>LM Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.470699, -97.560303], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>20T</b><br>Aresti Aerodrome<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.37929916381836, -96.31690216064452], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE06</b><br>Casey Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.250425, -97.297236], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE16</b><br>Cow Pasture Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.3931999206543, -97.2052993774414], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE24</b><br>Horseshoe Lake Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.443199157714844, -97.27339935302734], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE39</b><br>Bucker Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.46989822387695, -97.46530151367188], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE45</b><br>Buffalo Chips Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.20899963378906, -97.31780242919922], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE47</b><br>Cross Wind Acres Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.17319869995117, -96.96610260009766], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE50</b><br>Hirok Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.5359992980957, -97.5886001586914], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE52</b><br>Chigger Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.9536018371582, -95.8668975830078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE74</b><br>Bucker Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.30970001220703, -97.0927963256836], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE81</b><br>Smither Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.020423, -97.253778], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE99</b><br>Barnstormer Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.787314, -97.180499], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TS00</b><br>Fuller Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.10710144042969, -95.93000030517578], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TS11</b><br>Glenmar Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.241798400878906, -97.62110137939452], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TS57</b><br>Red Ace Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.245493, -96.565834], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TS63</b><br>Square Air Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.52790069580078, -96.94390106201172], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TS71</b><br>Flying B Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.36259841918945, -97.29450225830078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TS74</b><br>Glass Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.289077, -97.671086], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TT21</b><br>Grant Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.011916, -96.410472], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TT32</b><br>Kudlacek Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.386098, -96.499209], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TT47</b><br>Adams Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.108456, -96.808471], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TT66</b><br>Rowdy T Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.541589, -95.947774], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TT73</b><br>Vogt\'s Vista Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.19204, -96.21986], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TT99</b><br>Leinart Farms Airstrip<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.10179901123047, -97.15499877929688], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX22</b><br>Leroux Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.28900146484375, -96.70439910888672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX29</b><br>Flying O Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.3764, -97.243416], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T38</b><br>Bar V K Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.131802, -97.7686], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX37</b><br>Flying S Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.47719955444336, -97.25060272216795], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX39</b><br>Ruby Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.5098991394043, -96.00270080566406], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX43</b><br>Goode Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.40959930419922, -97.38719940185548], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX46</b><br>Blackwood Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.20009994506836, -96.32939910888672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX51</b><br>Smith Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.29930114746094, -97.5272979736328], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX64</b><br>Lazy 9 Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.3606, -97.302498], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX67</b><br>Hodges Air Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.261303, -97.27315], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX74</b><br>Thomas Flying Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.329200744628906, -97.23190307617188], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX78</b><br>Block Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.54999923706055, -97.03810119628906], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX81</b><br>Robotek Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.90760040283203, -96.5969009399414], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX91</b><br>Madeira Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.4529, -97.276703], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX94</b><br>Flying D Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.39929962158203, -97.25700378417967], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX96</b><br>Maxwell Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.473926, -97.501645], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>35TT</b><br>Hawkins Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.233501434299995, -97.4002990723], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-0032</b><br>Grand Valley Lands Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.382666, -97.107511], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-0138</b><br>Belcher Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.485812, -96.587713], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-0161</b><br>Eisenbeck Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.568942, -97.190577], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XS62</b><br>The 88 Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.309023, -97.311284], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>85XA</b><br>Windmillcreek Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.0794444, -96.7102778], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4TE1</b><br>Polyanna Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.321666, -96.324058], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>70TE</b><br>Claasen Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.757417, -96.057222], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>2TS9</b><br>McBee Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.092944, -96.390028], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0TX7</b><br>Twisted JS Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.215381, -97.140216], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>22TA</b><br>Pharmnall Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.463158, -97.149856], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>85TA</b><br>Mena Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.150833, -96.011944], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>77TA</b><br>Sword\'s Landing Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.266375, -96.516722], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XS42</b><br>Embarcadero Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.850488, -97.862247], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XS53</b><br>Peaster 01 Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.929111, -97.713833], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>93XS</b><br>Underline OK Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.294014, -96.446889], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>99XS</b><br>Blue Ridge Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.014005, -97.70848], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0XA0</b><br>RNW Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.377809, -97.21897], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>12TA</b><br>Balentine Woodbine Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.544076, -97.031587], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>07TE</b><br>Peak 7 Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.154399, -97.560293], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>13TX</b><br>Goatneck Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.24225, -96.288667], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TE44</b><br>R-Ranch Airstrip<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.015861, -97.634876], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>6TS2</b><br>Dauenhauer Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.25212, -97.553326], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>35X</b><br>Triple-Ace Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.54721, -96.37333], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-4758</b><br>Valley Plant Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.090447, -97.267872], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA49</b><br>Blue Jay Airfield<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.16198, -97.71925], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-5110</b><br>Rugowski Aviation Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.09126, -97.33378], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-5810</b><br>JCS Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.50569, -97.19175], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-5812</b><br>Stotts Aerial Spray Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.168701, -97.4842], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>58T</b><br>Heritage Creek Airstrip<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.029339, -97.010608], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>08TS</b><br>Flying G Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.911365, -95.738833], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>67TX</b><br>John R Armstrong Memorial Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.400144, -96.498344], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TX16</b><br>Parkers Landing<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.354262, -97.439203], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>T28</b><br>Cain Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.686356, -97.839742], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>77TX</b><br>Circle W Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.38951, -97.60598], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-6673</b><br>Matlock Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.39562, -97.59654], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-6674</b><br>Triple Joy Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.113458, -97.528053], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>62TS</b><br>Flack Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.072828, -97.398339], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XS05</b><br>Freedom Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.52073, -97.50874], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-8594</b><br>Williams Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.43296, -95.95018], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-9171</b><br>Cade Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.148133, -97.280002], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA0</b><br>Prose Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.427509, -97.271284], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA03</b><br>Edgington Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.232065, -97.33842], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA10</b><br>Ponderosa Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.95869827270508, -96.26439666748048], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA33</b><br>Thorny Woods Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.24169921875, -97.4280014038086], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA34</b><br>Allison Farm Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.375718, -96.385668], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA42</b><br>Tali Homma Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.53611, -96.680331], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>X65</b><br>TXAeroSport Aerodrome<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.3918, -97.355301], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>3TX</b><br>Akroville Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.27690124511719, -97.28939819335938], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA72</b><br>Stocker Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.32400131225586, -97.09970092773438], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA75</b><br>Double A Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.46229934692383, -97.0709991455078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA78</b><br>Melody Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.56700134277344, -97.80480194091795], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA86</b><br>Driftwood Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.30270004272461, -97.45809936523438], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA98</b><br>Jbj Ranch Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.1343994140625, -97.60700225830078], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XA99</b><br>Flat Bush Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.96939849853516, -96.0706024169922], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XS14</b><br>Weese International Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([31.92930030822754, -96.93890380859376], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XS55</b><br>Gizmo Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([33.31840133666992, -96.90599822998048], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>XS60</b><br>Mustang Community Airfield<br>Small Airport').addTo(smallAirports);
+
+    L.marker([32.110587, -97.356312], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>87TX</b><br>Fainting Goat Airport<br>Small Airport').addTo(smallAirports);
+
+    
+    // Add all layer groups to the map
+    hospitalHelipads.addTo(map_ee921392e080440bb653bbc10fbf42c5);
+    militaryHelipads.addTo(map_ee921392e080440bb653bbc10fbf42c5);
+    privateHelipads.addTo(map_ee921392e080440bb653bbc10fbf42c5);
+    smallAirports.addTo(map_ee921392e080440bb653bbc10fbf42c5);
+    mediumAirports.addTo(map_ee921392e080440bb653bbc10fbf42c5);
+    largeAirports.addTo(map_ee921392e080440bb653bbc10fbf42c5);
+    
+    // Create layer control
+    var overlays = {
+        '<span style=\"color: #e41a1c;\">🏥 Hospital Helipads</span>': hospitalHelipads,
+        '<span style=\"color: #4daf4a;\">🎖️ Military Helipads</span>': militaryHelipads,
+        '<span style=\"color: #377eb8;\">🚁 Private Helipads</span>': privateHelipads,
+        '<span style=\"color: #984ea3;\">🛩️ Small Airports</span>': smallAirports,
+        '<span style=\"color: #ff7f00;\">✈️ Medium Airports</span>': mediumAirports,
+        '<span style=\"color: #a65628;\">🛫 Large Airports</span>': largeAirports
+    };
+    
+    L.control.layers(null, overlays, {collapsed: false, position: 'bottomleft'}).addTo(map_ee921392e080440bb653bbc10fbf42c5);
+
 </script>
 </html>

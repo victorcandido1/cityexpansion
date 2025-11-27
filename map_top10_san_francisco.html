@@ -84,6 +84,19 @@
     
             <div class="folium-map" id="map_0d56980d63e7a085d20d87ebd83fb25d" ></div>
         
+
+    <div style="position: fixed; bottom: 10px; left: 10px; width: 200px; background-color: white; z-index: 9998; 
+                border: 2px solid #333; padding: 10px; font-family: Arial; font-size: 11px; border-radius: 5px; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);">
+        <h4 style="margin: 0 0 8px 0; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Map Legend</h4>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 16px; height: 16px; background: linear-gradient(135deg, #ffd700, #ffaa00); border-radius: 50%; border: 2px solid white; text-align: center; line-height: 12px; font-size: 10px; color: #333;">★</span> Central Airport</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #e41a1c; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 9px;">H</span> Hospital Helipad</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #4daf4a; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 9px;">M</span> Military Helipad</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #377eb8; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 9px;">P</span> Private Helipad</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 12px; height: 12px; background: #984ea3; border-radius: 50%; color: white; text-align: center; line-height: 12px; font-size: 8px;">✈</span> Small Airport</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 14px; height: 14px; background: #ff7f00; border-radius: 50%; color: white; text-align: center; line-height: 14px; font-size: 10px;">✈</span> Medium Airport</div>
+        <div style="margin: 4px 0;"><span style="display: inline-block; width: 16px; height: 16px; background: #a65628; border-radius: 50%; color: white; text-align: center; line-height: 16px; font-size: 11px;">✈</span> Large Airport</div>
+    </div>
+    
 </body>
 <script>
     
@@ -356,5 +369,463 @@
     
                 marker_9bb4ee8379b3a2504f47f40975fbc9ea.setIcon(icon_b917148f8a339df0403d514f5e346f51);
             
+
+    // ============================================
+    // HELIPADS AND AIRPORTS LAYER
+    // ============================================
+    
+    // Create layer groups for toggling
+    var hospitalHelipads = L.layerGroup();
+    var militaryHelipads = L.layerGroup();
+    var privateHelipads = L.layerGroup();
+    var smallAirports = L.layerGroup();
+    var mediumAirports = L.layerGroup();
+    var largeAirports = L.layerGroup();
+    
+    // Custom icon function
+    function createCustomIcon(color, icon, size) {
+        return L.divIcon({
+            className: 'custom-marker',
+            html: '<div style="background-color: ' + color + '; width: ' + size + 'px; height: ' + size + 'px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: ' + (size*0.5) + 'px;">' + icon + '</div>',
+            iconSize: [size, size],
+            iconAnchor: [size/2, size/2]
+        });
+    }
+    
+    // Central airport marker (distinctive gold star)
+    var centralIcon = L.divIcon({
+        className: 'central-airport-marker',
+        html: '<div style="background: linear-gradient(135deg, #ffd700, #ffaa00); width: 35px; height: 35px; border-radius: 50%; border: 3px solid white; box-shadow: 0 3px 8px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; color: #333; font-weight: bold; font-size: 18px;">★</div>',
+        iconSize: [35, 35],
+        iconAnchor: [17.5, 17.5]
+    });
+    
+    L.marker([37.6213, -122.379], {icon: centralIcon})
+        .bindPopup('<b>SFO</b><br>Central Airport')
+        .bindTooltip('SFO', {permanent: false, direction: 'top'})
+        .addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+
+
+    L.marker([38.543333, -122.475], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Adventist Health St Helena Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.3625, -121.850278], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Regional Medical Center Of San Jose H1 Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.836169, -122.266741], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Children\'s Hospital Oakland Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.361464, -121.848503], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Regional Medical Center San Jose H2 Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.313264, -121.934354], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Santa Clara Valley Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([36.990655, -121.982508], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Dominican Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.912845, -122.041449], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>John Muir Walnut Creek Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([38.44380187988281, -122.70099639892578], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Santa Rosa Memorial Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.557473, -121.978139], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Washington Hospital Parking Structure Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([38.3557014465332, -121.95099639892578], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Vaca Valley Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.783331, -122.506389], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>San Francisco VA Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([38.32386, -122.297165], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Queen of the Valley Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([38.3887, -121.9405], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Kaiser Permanente Vacaville Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.253217, -121.947479], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Good Samaritan Hospital Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.9241, -121.7337], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>John Muir Mt. Diablo Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.334947, -121.999816], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Kaiser Permanente Medical Center Santa Clara Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([38.270296, -121.970902], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>David Grant USAF Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.766614, -122.390361], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>UCSF Medical Center at Mission Bay Helipad</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.95192, -121.77434], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Kaiser Permanente Antioch Medical Center Helport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.698958, -122.089262], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Sutter Medical Center Castro Valley Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([38.26128, -122.04829], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>NorthBay Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.98361, -121.80152], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Sutter Delta Medical Center Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.6271, -121.75961], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>VA Medical Center Livermore Heliport</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.591796, -122.383818], {
+        icon: createCustomIcon('#e41a1c', 'H', 16)
+    }).bindPopup('<b>Mills Peninsula Medical Center Helipad</b><br>Hospital Helipad').addTo(hospitalHelipads);
+
+    L.marker([37.70830154418945, -121.89299774169922], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>Camp Parks Heliport</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([37.632056, -122.389694], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>Coast Guard Air Station San Francisco</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([37.49699, -122.49875], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>Pillar Point Air Force Station Helipad</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([37.78522, -122.25319], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>US Coast Guard Base Alameda Helipad</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([38.05551, -122.51156], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>United States Coast Guard Pacific Strike Team Helipad</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([38.3118, -123.05222], {
+        icon: createCustomIcon('#4daf4a', 'M', 16)
+    }).bindPopup('<b>US Coast Guard Station Bodega Bay Helipad</b><br>Military Helipad').addTo(militaryHelipads);
+
+    L.marker([37.435195, -122.174588], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Stanford Health Care East Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.71939849853516, -122.4990005493164], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Police Pistol Range Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.024194, -122.156749], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Joby Aero, Inc Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.94660186767578, -122.48699951171876], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>San Rafel Private Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([38.044898986816406, -122.00700378417967], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Q Area Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([38.46189880371094, -122.41500091552734], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>River Meadow Farm Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.92129898071289, -122.1959991455078], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Sandhill Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([38.047638, -121.370251], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>A G Spanos Companies Hq Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.774898529052734, -122.40499877929688], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Hall of Justice Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.825912, -122.421448], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Alcatraz Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.547959, -121.979581], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Wells Fargo Bank Operations Center Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([38.54850006103516, -122.51100158691406], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>St. Helena Fire Department Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([38.158228, -122.456344], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Sonoma Raceway Heliport Pad 1</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.385503, -121.972414], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>McCandless Towers Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([38.155081, -122.450692], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Sonoma Raceway Heliport Pad 2</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.87852, -122.51297], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Commodore Center Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.699064, -121.709742], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>PG&E Livermore Training Center Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.819896, -122.364774], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Treasure Island Helipad</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.694414, -121.880897], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Stanford Health Care-Valleycare Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.697508, -123.002504], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Farallon Islands AWRS Helipad</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.4346, -122.17755], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Stanford Health Care West Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.18357, -121.99059], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Cal Fire Alma Helitack Base</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.0895, -121.89086], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Lower Helipad</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.07779, -121.88369], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Upper Helipad</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.62386, -121.6992], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Rancho Escondido Heliport</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([37.84417, -122.19627], {
+        icon: createCustomIcon('#377eb8', 'P', 14)
+    }).bindPopup('<b>Skyline Helipad</b><br>Private Helipad').addTo(privateHelipads);
+
+    L.marker([38.6106987, -122.39099884], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>05CL</b><br>Pope Valley Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.223499, -122.449997], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0Q3</b><br>Sonoma Valley Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.257702, -122.433998], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>0Q9</b><br>Sonoma Skypark Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.38130187988281, -121.8239974975586], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>13CL</b><br>Maine Prairie Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.088545, -122.273691], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>17CL</b><br>Las Trancas Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.9468994140625, -121.64700317382812], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>4CA2</b><br>Funny Farm Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.66130065917969, -121.69400024414062], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>63CN</b><br>Meadowlark Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.21659851074219, -121.53399658203124], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>9CL9</b><br>Spezia Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.01689910888672, -122.52100372314452], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CA35</b><br>San Rafael Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.434595, -122.563524], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CA39</b><br>Belos Cavalos Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.458321, -122.050046], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CA57</b><br>Blake Sky Park Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.569400787354, -122.80400085449], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CL36</b><br>Allan Ranch Flight Park Ultralightport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.070499420166016, -122.1269989013672], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CL77</b><br>Bonny Doon Village Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.933101654052734, -121.61299896240234], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CN19</b><br>Las Serpientes Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.9933056, -121.4922903], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CN95</b><br>Heritage Field Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.6791, -121.300003], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>1Q4</b><br>New Jerusalem Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.578499, -122.434998], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>2O3</b><br>Angwin Airport-Parrett Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.2132, -122.280998], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>APC</b><br>Napa County Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.82647, -121.621699], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>C83</b><br>Byron Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.9897, -122.056999], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>CCR</b><br>Buchanan Field<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([38.143600463867, -122.55599975586], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>DVO</b><br>Marin County Airport - Gnoss Field<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.5134010315, -122.500999451], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>HAF</b><br>Half Moon Bay Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.659198761, -122.122001648], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>HWD</b><br>Hayward Executive Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.6934013367, -121.819999695], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>LVK</b><br>Livermore Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.4161, -122.049004], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>NUQ</b><br>Moffett Federal Airfield<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([38.091599, -121.359001], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>O20</b><br>Kingdon Airpark<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.25780106, -122.6060028], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>O69</b><br>Petaluma Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.19340133666992, -121.7040023803711], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>O88</b><br>Rio Vista Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.720085, -122.221184], {
+        icon: createCustomIcon('#a65628', '✈', 22)
+    }).bindPopup('<b>OAK</b><br>San Francisco Bay Oakland International Airport<br>Large Airport').addTo(largeAirports);
+
+    L.marker([37.461102, -122.114998], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>PAO</b><br>Palo Alto Airport<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([37.332901001, -121.819000244], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>RHV</b><br>Reid-Hillview Airport of Santa Clara County<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.362452, -121.929188], {
+        icon: createCustomIcon('#a65628', '✈', 22)
+    }).bindPopup('<b>SJC</b><br>Norman Y. Mineta San Jose International Airport<br>Large Airport').addTo(largeAirports);
+
+    L.marker([37.51313, -122.250838], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>SQL</b><br>San Carlos Airport<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([38.50899887, -122.8130035], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>STS</b><br>Charles M. Schulz Sonoma County Airport<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([38.262699, -121.927002], {
+        icon: createCustomIcon('#ff7f00', '✈', 18)
+    }).bindPopup('<b>SUU</b><br>Travis Air Force Base<br>Medium Airport').addTo(mediumAirports);
+
+    L.marker([37.68899917602539, -121.44200134277344], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>TCY</b><br>Tracy Municipal Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.376801, -121.961998], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>VCB</b><br>Nut Tree Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.66337, -122.02126], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-3395</b><br>Boneyard Airstrip<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.323542, -121.538959], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-4008</b><br>Isabel Valley Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.731326, -121.335589], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>CA74</b><br>Skydive California Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.81668, -121.4545], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-5772</b><br>Haley Flying Service Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.40514, -121.61308], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-5802</b><br>Harding Flying Services Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([37.64926, -121.37479], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-7013</b><br>Jeffrey Brown Airport<br>Small Airport').addTo(smallAirports);
+
+    L.marker([38.46194, -122.19456], {
+        icon: createCustomIcon('#984ea3', '✈', 12)
+    }).bindPopup('<b>US-7119</b><br>Capell Valley Airport<br>Small Airport').addTo(smallAirports);
+
+    
+    // Add all layer groups to the map
+    hospitalHelipads.addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+    militaryHelipads.addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+    privateHelipads.addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+    smallAirports.addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+    mediumAirports.addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+    largeAirports.addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+    
+    // Create layer control
+    var overlays = {
+        '<span style=\"color: #e41a1c;\">🏥 Hospital Helipads</span>': hospitalHelipads,
+        '<span style=\"color: #4daf4a;\">🎖️ Military Helipads</span>': militaryHelipads,
+        '<span style=\"color: #377eb8;\">🚁 Private Helipads</span>': privateHelipads,
+        '<span style=\"color: #984ea3;\">🛩️ Small Airports</span>': smallAirports,
+        '<span style=\"color: #ff7f00;\">✈️ Medium Airports</span>': mediumAirports,
+        '<span style=\"color: #a65628;\">🛫 Large Airports</span>': largeAirports
+    };
+    
+    L.control.layers(null, overlays, {collapsed: false, position: 'bottomleft'}).addTo(map_0d56980d63e7a085d20d87ebd83fb25d);
+
 </script>
 </html>
